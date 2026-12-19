@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>اتّفق | ETTAFEQ — منصة التنسيق والتصويت الجماعي</title>
+<style>
+/* ==========================================================================
+   MW10 v1.4 — V2 Luminous Spatial Glassmorphism & Reactive Mobile Standard
+   ETTAFEQ | اتّفق — Production Real-Time Multi-User Platform (Firebase + Google Auth)
+   ========================================================================== */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  --accent: #0284C7;
+  --accent-2: #2563EB;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-border: rgba(2, 132, 199, 0.28);
+  --accent-glow: rgba(2, 132, 199, 0.32);
+
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.13);
+  --warning: #D97706;
+  --warning-soft: rgba(217, 119, 6, 0.14);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.13);
+  --info: #4F46E5;
+  --info-soft: rgba(79, 70, 229, 0.13);
+
+  --bg-base: #E6EFF8;
+  --orb-1: rgba(56, 189, 248, 0.42);
+  --orb-2: rgba(99, 102, 241, 0.28);
+  --orb-3: rgba(16, 185, 129, 0.24);
+  --glass-shell: rgba(255, 255, 255, 0.52);
+  --glass-card: rgba(255, 255, 255, 0.74);
+  --glass-card-strong: rgba(255, 255, 255, 0.92);
+  --glass-dock: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-hairline: rgba(15, 23, 42, 0.08);
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --ink-3: #64748B;
+  --cta-bg: #0F172A;
+  --cta-ink: #FFFFFF;
+  --input-bg: rgba(255, 255, 255, 0.80);
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.16);
+  --blur: 20px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --dock-h: 74px;
+  --header-h: 64px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg-base: #070D19;
+  --orb-1: rgba(14, 165, 233, 0.25);
+  --orb-2: rgba(99, 102, 241, 0.22);
+  --orb-3: rgba(16, 185, 129, 0.18);
+  --glass-shell: rgba(15, 23, 42, 0.62);
+  --glass-card: rgba(22, 33, 56, 0.72);
+  --glass-card-strong: rgba(26, 38, 64, 0.92);
+  --glass-dock: rgba(15, 23, 42, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hairline: rgba(255, 255, 255, 0.09);
+  --ink: #F8FAFC;
+  --ink-2: #CBD5E1;
+  --ink-3: #94A3B8;
+  --cta-bg: #F8FAFC;
+  --cta-ink: #0F172A;
+  --input-bg: rgba(15, 23, 42, 0.65);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
+}
+
+[data-accent="emerald"] { --accent: #059669; --accent-2: #0D9488; --accent-soft: rgba(5, 150, 105, 0.13); --accent-border: rgba(5, 150, 105, 0.30); --accent-glow: rgba(5, 150, 105, 0.30); }
+[data-accent="indigo"]  { --accent: #4F46E5; --accent-2: #7C3AED; --accent-soft: rgba(79, 70, 229, 0.13); --accent-border: rgba(79, 70, 229, 0.30); --accent-glow: rgba(79, 70, 229, 0.30); }
+[data-accent="amber"]   { --accent: #D97706; --accent-2: #EA580C; --accent-soft: rgba(217, 119, 6, 0.14); --accent-border: rgba(217, 119, 6, 0.30); --accent-glow: rgba(217, 119, 6, 0.28); }
+
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0; width: 100%; min-height: 100%;
+  font-family: var(--font-sans); background: var(--bg-base); color: var(--ink);
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  user-select: none; -webkit-user-select: none;
+}
+
+input, textarea, select, pre, code, .selectable {
+  user-select: text; -webkit-user-select: text; font-family: inherit;
+}
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+.ambient-bg {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(circle at 18% 12%, var(--orb-1), transparent 52%),
+              radial-gradient(circle at 86% 24%, var(--orb-2), transparent 50%),
+              radial-gradient(circle at 50% 92%, var(--orb-3), transparent 56%),
+              var(--bg-base);
+}
+.ambient-orb { position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.7; animation: orbDrift 22s ease-in-out infinite alternate; }
+.ambient-orb.o1 { width: 340px; height: 340px; top: -90px; right: -80px; background: var(--orb-1); }
+.ambient-orb.o2 { width: 300px; height: 300px; bottom: 10%; left: -90px; background: var(--orb-2); animation-delay: -7s; }
+.ambient-orb.o3 { width: 260px; height: 260px; top: 45%; right: 20%; background: var(--orb-3); animation-delay: -13s; }
+@keyframes orbDrift { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(-26px, 24px, 0) scale(1.08); } }
+
+#splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: linear-gradient(155deg, #071122 0%, #0F172A 55%, #0C2540 100%);
+  color: #F8FAFC; transition: opacity 0.45s var(--ease-spring), visibility 0.45s;
+}
+#splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-mark {
+  width: 86px; height: 86px; border-radius: 26px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(37, 99, 235, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid; place-items: center; box-shadow: 0 18px 46px rgba(2, 132, 199, 0.38);
+  animation: splashPop 0.7s var(--ease-spring);
+}
+@keyframes splashPop { 0% { transform: scale(0.75); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.splash-title { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 0; }
+.splash-sub { font-size: 13px; color: #94A3B8; margin: -8px 0 0; }
+.splash-foot {
+  position: absolute; bottom: calc(30px + var(--safe-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #94A3B8;
+}
+.splash-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 12px;
+  border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14); color: #E2E8F0;
+}
+
+.app-shell {
+  position: relative; z-index: 1; min-height: 100vh; max-width: 1120px; margin: 0 auto;
+  padding-top: calc(var(--header-h) + var(--safe-top) + 12px);
+  padding-bottom: calc(var(--dock-h) + var(--safe-bottom) + 26px);
+  padding-inline: 14px;
+}
+
+.app-header {
+  position: fixed; top: calc(8px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+  width: min(calc(100% - 20px), 1092px); height: var(--header-h); z-index: 90;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px;
+  background: var(--glass-dock); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+  display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 6px 16px var(--accent-glow);
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font-size: 16px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.brand-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+.dot-live.offline { background: var(--warning); box-shadow: 0 0 0 3px var(--warning-soft); }
+.dot-live.error { background: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.icon-btn {
+  position: relative; width: 40px; height: 40px; border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-hairline); background: var(--glass-card); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+  transition: transform 0.16s var(--ease-spring), background 0.18s;
+}
+.icon-btn:active { transform: scale(0.93); }
+.icon-btn:hover { background: var(--glass-card-strong); }
+.badge-dot {
+  position: absolute; top: -2px; left: -2px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: var(--radius-pill); background: var(--danger); color: #FFF;
+  font-size: 10px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--bg-base);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 18px; border-radius: var(--radius-pill);
+  border: 1px solid transparent; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  transition: transform 0.16s var(--ease-spring), box-shadow 0.2s, opacity 0.2s, background 0.2s; white-space: nowrap;
+}
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--cta-bg); color: var(--cta-ink); box-shadow: var(--shadow-sm); }
+.btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF; box-shadow: 0 8px 20px var(--accent-glow); }
+.btn-google { background: #FFFFFF; color: #0F172A; border-color: rgba(15, 23, 42, 0.14); box-shadow: var(--shadow-sm); }
+.btn-glass { background: var(--glass-card); color: var(--ink); border-color: var(--glass-hairline); }
+.btn-glass:hover { background: var(--glass-card-strong); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.22); }
+.btn-success { background: var(--success); color: #FFF; }
+.btn-sm { min-height: 34px; padding: 0 13px; font-size: 12.5px; }
+.btn-xs { min-height: 28px; padding: 0 10px; font-size: 11.5px; }
+
+.glass-card {
+  background: var(--glass-card); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--glass-border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  padding: 16px; transition: transform 0.22s var(--ease-spring), box-shadow 0.22s;
+}
+.glass-card.clickable { cursor: pointer; }
+.glass-card.clickable:active { transform: scale(0.985); }
+
+.bottom-dock {
+  position: fixed; bottom: calc(10px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+  width: min(calc(100% - 20px), 620px); height: 66px; z-index: 95;
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 6px;
+  background: var(--glass-dock); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);
+}
+.bottom-dock.hidden { display: none; }
+.dock-item {
+  position: relative; height: 54px; border: none; background: transparent; color: var(--ink-3);
+  border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  transition: color 0.2s, background 0.25s var(--ease-spring), transform 0.15s;
+}
+.dock-item:active { transform: scale(0.93); }
+.dock-item.active { color: var(--cta-ink); background: var(--cta-bg); box-shadow: var(--shadow-sm); }
+.dock-badge {
+  position: absolute; top: 4px; left: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: var(--radius-pill); background: var(--danger); color: #FFF; font-size: 9.5px; font-weight: 800; display: grid; place-items: center;
+}
+
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 2px 10px; }
+.section-title { font-size: 15.5px; font-weight: 800; margin: 0; color: var(--ink); }
+.section-sub { font-size: 12px; color: var(--ink-3); margin: 2px 0 0; }
+
+.bento-kpi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 720px) { .bento-kpi { grid-template-columns: repeat(4, 1fr); } }
+.kpi-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; }
+.kpi-ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.kpi-val { font-size: 24px; font-weight: 900; line-height: 1; }
+.kpi-lbl { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+
+.cards-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 760px) { .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+
+.chip-row { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+  border-radius: var(--radius-pill); border: 1px solid var(--glass-hairline); background: var(--glass-card);
+  color: var(--ink-2); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.18s;
+}
+.chip.active { background: var(--cta-bg); color: var(--cta-ink); border-color: transparent; }
+.pill-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.st-voting { background: var(--accent-soft); color: var(--accent); }
+.st-open { background: var(--info-soft); color: var(--info); }
+.st-decided { background: var(--success-soft); color: var(--success); }
+.st-ended { background: var(--warning-soft); color: var(--warning); }
+.st-draft, .st-archived { background: var(--glass-hairline); color: var(--ink-3); }
+.st-cancelled { background: var(--danger-soft); color: var(--danger); }
+
+.search-box {
+  position: relative; display: flex; align-items: center; background: var(--input-bg);
+  border: 1px solid var(--glass-hairline); border-radius: var(--radius-pill); padding: 0 14px; min-height: 44px; gap: 8px;
+}
+.search-box input { flex: 1; border: none; background: transparent; color: var(--ink); font-size: 13.5px; outline: none; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; gap: 4px; }
+.field .req { color: var(--danger); }
+.input, .textarea, .select {
+  width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-hairline); background: var(--input-bg); color: var(--ink);
+  font-size: 13.5px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus, .textarea:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.textarea { min-height: 82px; resize: vertical; line-height: 1.55; }
+
+.progress-track { width: 100%; height: 8px; border-radius: var(--radius-pill); background: var(--glass-hairline); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.55s var(--ease-spring); }
+
+.vote-option {
+  position: relative; overflow: hidden; padding: 13px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--glass-hairline); background: var(--glass-card-strong); cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s var(--ease-spring), box-shadow 0.2s; margin-bottom: 9px;
+}
+.vote-option:active { transform: scale(0.99); }
+.vote-option.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.vote-option.winner { border-color: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+.vote-bar-bg { position: absolute; inset-block: 0; right: 0; background: var(--accent-soft); pointer-events: none; transition: width 0.6s var(--ease-spring); }
+.vote-option.winner .vote-bar-bg { background: var(--success-soft); }
+.vote-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vote-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink-3); display: grid; place-items: center; flex-shrink: 0; transition: all 0.2s; }
+.vote-option.selected .vote-check { background: var(--accent); border-color: var(--accent); color: #FFF; }
+.vote-check.square { border-radius: 7px; }
+
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  font-size: 13px; font-weight: 800; color: #FFF; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar.sm { width: 26px; height: 26px; font-size: 11px; }
+.avatar.lg { width: 58px; height: 58px; font-size: 20px; }
+
+.stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
+.step-dot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+.step-bar { width: 100%; height: 5px; border-radius: var(--radius-pill); background: var(--glass-hairline); transition: background 0.25s; }
+.step-dot.done .step-bar { background: var(--success); }
+.step-dot.active .step-bar { background: var(--accent); }
+.step-dot.active { color: var(--accent); }
+
+.discussion-panel { margin-top: 16px; border-top: 2px dashed var(--glass-hairline); padding-top: 16px; }
+.comment-item { padding: 12px; border-radius: var(--radius-sm); background: var(--glass-card); border: 1px solid var(--glass-hairline); margin-bottom: 9px; }
+.comment-item.pinned { border-color: var(--accent-border); background: var(--accent-soft); }
+.comment-reply { margin-top: 8px; margin-right: 26px; padding: 9px 11px; border-radius: var(--radius-xs); background: var(--glass-card-strong); border-right: 3px solid var(--accent); }
+
+.ai-card { background: linear-gradient(135deg, rgba(79, 70, 229, 0.10), rgba(2, 132, 199, 0.12)); border: 1px solid var(--accent-border); border-radius: var(--radius-md); padding: 14px; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; background: rgba(7, 13, 25, 0.56);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: flex-end; justify-content: center; padding: 12px; animation: fadeIn 0.2s ease;
+}
+@media (min-width: 680px) { .modal-backdrop { align-items: center; } }
+.modal-sheet {
+  width: min(100%, 580px); max-height: 88vh; overflow-y: auto;
+  background: var(--glass-card-strong); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  padding: 18px; animation: sheetUp 0.26s var(--ease-spring);
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(24px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--glass-hairline); }
+.modal-title { font-size: 16px; font-weight: 800; margin: 0; }
+.modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--glass-hairline); flex-wrap: wrap; }
+
+#toast-container {
+  position: fixed; top: calc(var(--header-h) + var(--safe-top) + 18px); left: 50%; transform: translateX(-50%);
+  z-index: 300; display: flex; flex-direction: column; gap: 8px; width: min(calc(100% - 28px), 420px); pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+  border-radius: var(--radius-md); background: var(--cta-bg); color: var(--cta-ink);
+  font-size: 13px; font-weight: 700; box-shadow: var(--shadow-md); animation: toastIn 0.25s var(--ease-spring);
+}
+.toast.success { background: var(--success); color: #FFF; }
+.toast.error { background: var(--danger); color: #FFF; }
+.toast.warning { background: var(--warning); color: #FFF; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--glass-hairline); }
+.switch-row:last-child { border-bottom: none; }
+.toggle { position: relative; width: 46px; height: 26px; flex-shrink: 0; border-radius: var(--radius-pill); background: var(--glass-hairline); border: 1px solid var(--glass-hairline); cursor: pointer; transition: background 0.2s; }
+.toggle.on { background: var(--accent); border-color: var(--accent); }
+.toggle::after { content: ""; position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: #FFF; box-shadow: 0 2px 5px rgba(0,0,0,0.22); transition: transform 0.22s var(--ease-spring); }
+.toggle.on::after { transform: translateX(-20px); }
+
+.empty-state { text-align: center; padding: 34px 18px; color: var(--ink-3); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty-ico { width: 54px; height: 54px; border-radius: 18px; background: var(--glass-hairline); display: grid; place-items: center; color: var(--ink-3); }
+
+.avail-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.avail-btn { padding: 5px 11px; border-radius: var(--radius-pill); border: 1px solid var(--glass-hairline); background: var(--glass-card); color: var(--ink-2); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.avail-btn.yes.active { background: var(--success); color: #FFF; border-color: var(--success); }
+.avail-btn.maybe.active { background: var(--warning); color: #FFF; border-color: var(--warning); }
+.avail-btn.no.active { background: var(--danger); color: #FFF; border-color: var(--danger); }
+
+.auth-gate { max-width: 620px; margin: 14px auto 0; display: flex; flex-direction: column; gap: 14px; }
+.code-block {
+  direction: ltr; text-align: left; font-size: 11.5px; line-height: 1.55;
+  padding: 12px; border-radius: var(--radius-sm); background: rgba(15, 23, 42, 0.90); color: #E2E8F0;
+  overflow-x: auto; margin: 8px 0 0; border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.step-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #FFF;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.muted { color: var(--ink-3); font-size: 12.5px; }
+.divider { height: 1px; background: var(--glass-hairline); margin: 12px 0; }
+.view-enter { animation: viewFade 0.24s var(--ease-spring); }
+@keyframes viewFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media print {
+  .app-header, .bottom-dock, .ambient-bg, #splash, #toast-container, .no-print { display: none !important; }
+  .app-shell { padding: 0 !important; max-width: 100% !important; }
+  .glass-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; background: #FFF !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-orb o1"></div>
+  <div class="ambient-orb o2"></div>
+  <div class="ambient-orb o3"></div>
+</div>
+
+<!-- Splash Screen (MW10 Standard ~2s) -->
+<div id="splash" role="status" aria-label="جاري تشغيل تطبيق اتفق">
+  <div class="splash-mark" id="splash-logo"></div>
+  <h1 class="splash-title">اتّفق | ETTAFEQ</h1>
+  <p class="splash-sub">اختلاف الآراء لا يمنعنا من الوصول إلى اتفاق</p>
+  <div class="splash-foot">
+    <span>تطوير | مهند الضحياني</span>
+    <span class="splash-badge">MW10</span>
+  </div>
+</div>
+
+<!-- Floating Glass Header -->
+<header class="app-header" role="banner">
+  <div class="brand-row">
+    <button class="icon-btn" id="btn-back" style="display:none" aria-label="رجوع"></button>
+    <div class="brand-logo" id="header-logo"></div>
+    <div class="brand-text">
+      <div class="brand-name" id="header-title">اتّفق</div>
+      <div class="brand-status" id="header-sync-status">
+        <span class="dot-live offline" id="sync-dot"></span>
+        <span id="sync-label">بانتظار الربط السحابي</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="btn-notif" style="display:none" title="الإشعارات" aria-label="الإشعارات"></button>
+    <button class="icon-btn" id="btn-theme" title="تبديل المظهر" aria-label="تبديل المظهر"></button>
+  </div>
+</header>
+
+<!-- Main Application Content -->
+<main class="app-shell" id="app-main" role="main"></main>
+
+<!-- Floating Glass Bottom Dock -->
+<nav class="bottom-dock hidden" id="bottom-dock" role="navigation" aria-label="التنقل الرئيسي"></nav>
+
+<!-- Toast & Modal Layers -->
+<div id="toast-container" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script>
+'use strict';
+
+/* ==========================================================================
+   1. PURE INLINE SVG ICON LIBRARY (MW10 Standard — Zero Emojis)
+   ========================================================================== */
+const ICONS = {
+  logo: `<svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M7 16.5L13 22.5L25.5 10" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="9" r="3" fill="currentColor" opacity=".85"/><circle cx="24" cy="23" r="3" fill="currentColor" opacity=".85"/></svg>`,
+  google: `<svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`,
+  home: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>`,
+  topics: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>`,
+  invites: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>`,
+  groups: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 015.5 4.5"/></svg>`,
+  decisions: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>`,
+  profile: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/></svg>`,
+  plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  bell: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>`,
+  sun: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+  moon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`,
+  back: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`,
+  search: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>`,
+  check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`,
+  x: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+  clock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`,
+  share: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`,
+  spark: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>`,
+  chat: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+  pin: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16h14v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V6a1 1 0 011-1h1V3H7v2h1a1 1 0 011 1z"/></svg>`,
+  trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>`,
+  flag: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>`,
+  cloud: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>`,
+  calendar: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  download: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>`,
+  upload: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>`,
+  shield: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  logout: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>`,
+  up: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>`,
+  down: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>`,
+  heart: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+  print: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+  copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
+  chart: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>`
+};
+
+/* ==========================================================================
+   2. DOMAIN CONSTANTS
+   ========================================================================== */
+const CATEGORIES = [
+  'أماكن ونزهات', 'مواعيد واجتماعات', 'دراسة ومشاريع', 'رياضة وأنشطة',
+  'مشتريات', 'مناسبات', 'أعمال ومشاريع', 'قرارات عامة', 'أخرى'
+];
+
+const STATUS_META = {
+  draft: { label: 'مسودة', cls: 'st-draft' },
+  open: { label: 'مفتوح للمشاركة', cls: 'st-open' },
+  voting: { label: 'قيد التصويت', cls: 'st-voting' },
+  ended: { label: 'منتهي', cls: 'st-ended' },
+  decided: { label: 'تم اعتماد القرار', cls: 'st-decided' },
+  cancelled: { label: 'ملغي', cls: 'st-cancelled' },
+  archived: { label: 'مؤرشف', cls: 'st-archived' }
+};
+
+const VOTE_MODES = {
+  single: { label: 'اختيار خيار واحد', desc: 'صوت واحد فقط لكل عضو' },
+  multiple: { label: 'اختيار عدة خيارات', desc: 'يمكن اختيار أكثر من خيار (مجموع النسب قد يتجاوز 100%)' },
+  ranked: { label: 'ترتيب حسب الأفضلية', desc: 'نظام نقاط بوردا: الخيار الأول يحصل على أعلى نقاط وتنقص تدريجياً' },
+  yesno: { label: 'نعم أو لا', desc: 'قرار مباشر ثنائي' },
+  tristate: { label: 'نعم / لا / محايد', desc: 'قرار ثلاثي مع خيار الحياد' }
+};
+
+const TIE_RULES = {
+  announce: 'إعلان التعادل وإتاحة المراجعة',
+  revote: 'إعادة التصويت بين الخيارات المتعادلة',
+  owner: 'إحالة القرار إلى منشئ الموضوع',
+  earliest: 'اعتماد الخيار الأقدم طرحاً'
+};
+
+const ROLE_LABELS = { owner: 'المالك', admin: 'المشرف', member: 'عضو', guest: 'مشارك مدعو' };
+
+const RECOMMENDED_FIREBASE_RULES = `{
+  "rules": {
+    "ettafeq_v1": {
+      "users": {
+        ".read": "auth != null",
+        "$uid": { ".write": "auth != null && auth.uid == $uid" }
+      },
+      "groups": {
+        ".read": "auth != null",
+        "$gid": { ".write": "auth != null" }
+      },
+      "topics": {
+        ".read": "auth != null",
+        "$tid": {
+          ".write": "auth != null",
+          "votes": {
+            "$uid": { ".write": "auth != null && auth.uid == $uid" }
+          }
+        }
+      },
+      "invitations": { ".read": "auth != null", ".write": "auth != null" },
+      "notifications": { ".read": "auth != null", ".write": "auth != null" },
+      "reports": { ".read": "auth != null", ".write": "auth != null" }
+    }
+  }
+}`;
+
+/* ==========================================================================
+   3. WEB AUDIO TACTILE FEEDBACK & HAPTICS
+   ========================================================================== */
+const SoundFX = (() => {
+  let ctx = null;
+  function getCtx() {
+    if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function play(type = 'tap') {
+    if (!AppState.settings.sound) return;
+    try {
+      const c = getCtx();
+      if (!c) return;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.connect(gain); gain.connect(c.destination);
+      const now = c.currentTime;
+      if (type === 'tap') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.04, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.start(now); osc.stop(now + 0.06);
+      } else if (type === 'success') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.07); osc.frequency.setValueAtTime(783.99, now + 0.14);
+        gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now); osc.stop(now + 0.29);
+      } else if (type === 'error') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(210, now);
+        gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.start(now); osc.stop(now + 0.17);
+      }
+    } catch (_) {}
+  }
+  function vibrate(ms = 12) {
+    if (AppState.settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch (_) {} }
+  }
+  return { play, vibrate };
+})();
+
+/* ==========================================================================
+   4. UTILITIES
+   ========================================================================== */
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function fmtNum(n, maxDecimals = 0) {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return '0';
+  return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: maxDecimals });
+}
+function normalizeArabic(text) {
+  return String(text || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u065F]/g, '').trim();
+}
+function uid(prefix = 'id') { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
+function inviteCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = 'ETF-';
+  for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+function fmtDate(iso) {
+  if (!iso) return 'غير محدد';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return 'غير محدد';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} | ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function timeLeftLabel(deadlineIso) {
+  if (!deadlineIso) return 'مفتوح';
+  const diff = new Date(deadlineIso).getTime() - Date.now();
+  if (diff <= 0) return 'انتهى الوقت';
+  const hrs = Math.floor(diff / 3600000), mins = Math.floor((diff % 3600000) / 60000);
+  if (hrs >= 24) return `متبقي ${fmtNum(Math.floor(hrs / 24))} يوم`;
+  if (hrs > 0) return `متبقي ${fmtNum(hrs)} س و ${fmtNum(mins)} د`;
+  return `متبقي ${fmtNum(Math.max(1, mins))} دقيقة`;
+}
+function initials(name) {
+  const parts = String(name || 'م').trim().split(/\s+/);
+  return parts.length >= 2 ? (parts[0][0] + parts[1][0]) : parts[0].slice(0, 2);
+}
+function renderAvatar(userObj, sizeCls = '') {
+  if (userObj && userObj.photoURL) {
+    return `<div class="avatar ${sizeCls}"><img src="${esc(userObj.photoURL)}" alt="${esc(userObj.name)}" referrerpolicy="no-referrer"></div>`;
+  }
+  return `<div class="avatar ${sizeCls}">${esc(initials(userObj ? userObj.name : 'م'))}</div>`;
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+}
+function downloadFile(filename, content, mime = 'application/json;charset=utf-8') {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function buildICS(title, desc, startIso, durationMins = 60) {
+  const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const s = new Date(startIso), e = new Date(s.getTime() + durationMins * 60000);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ETTAFEQ//MW10//AR', 'BEGIN:VEVENT',
+    `UID:${uid('evt')}@ettafeq.app`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(s)}`, `DTEND:${fmt(e)}`,
+    `SUMMARY:${title.replace(/\n/g, ' ')}`, `DESCRIPTION:${(desc || '').replace(/\n/g, ' ')}`,
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+/* ==========================================================================
+   5. LOCAL CACHE & SETTINGS STORAGE (IndexedDB — Settings & Offline Cache Only)
+   ========================================================================== */
+const StorageEngine = (() => {
+  const DB_NAME = 'ETTAFEQ_PROD_DB';
+  const STORE = 'kv_store';
+  const KEY = 'ettafeq_prod_settings_v1';
+  let dbPromise = null;
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains(STORE)) e.target.result.createObjectStore(STORE); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+    return dbPromise;
+  }
+
+  async function load() {
+    const db = await openDB();
+    if (db) {
+      const val = await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE, 'readonly');
+          const req = tx.objectStore(STORE).get(KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) { resolve(null); }
+      });
+      if (val) return val;
+    }
+    try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+  }
+
+  async function save(obj) {
+    const clean = JSON.parse(JSON.stringify(obj));
+    const db = await openDB();
+    if (db) {
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(clean, KEY);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) { resolve(false); }
+      });
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(clean)); } catch (_) {}
+    return true;
+  }
+
+  return { load, save };
+})();
+
+/* ==========================================================================
+   6. REAL FIREBASE AUTH (GOOGLE SIGN-IN) + REALTIME DATABASE ENGINE
+   ========================================================================== */
+const FirebaseEngine = (() => {
+  let sdkLoaded = false;
+  let initialized = false;
+  let db = null;
+  let auth = null;
+  let listenersAttached = false;
+  let connState = 'unconfigured'; // unconfigured | connecting | connected | error
+  let lastError = '';
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`تعذر تحميل مكتبة Firebase من ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureSDK() {
+    if (sdkLoaded && window.firebase) return;
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2';
+    await loadScript(`${base}/firebase-app-compat.js`);
+    await loadScript(`${base}/firebase-auth-compat.js`);
+    await loadScript(`${base}/firebase-database-compat.js`);
+    sdkLoaded = true;
+  }
+
+  function parseFirebaseConfigInput(rawText) {
+    const txt = String(rawText || '').trim();
+    if (!txt) throw new Error('يرجى لصق إعدادات مشروع Firebase أولاً');
+    // Accept pure JSON OR JS object snippet copied straight from Firebase Console
+    let candidate = txt;
+    const braceStart = candidate.indexOf('{');
+    const braceEnd = candidate.lastIndexOf('}');
+    if (braceStart !== -1 && braceEnd > braceStart) {
+      candidate = candidate.slice(braceStart, braceEnd + 1);
+    }
+    try {
+      const obj = JSON.parse(candidate);
+      return validateConfig(obj);
+    } catch (_) {
+      // Quote unquoted keys safely and replace single quotes
+      const jsonified = candidate
+        .replace(/\/\/.*$/gm, '')
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/'/g, '"')
+        .replace(/,\s*}/g, '}');
+      const obj = JSON.parse(jsonified);
+      return validateConfig(obj);
+    }
+  }
+
+  function validateConfig(obj) {
+    if (!obj || typeof obj !== 'object') throw new Error('صيغة الإعدادات غير صالحة');
+    const req = ['apiKey', 'authDomain', 'databaseURL', 'projectId'];
+    const missing = req.filter(k => !obj[k] || !String(obj[k]).trim());
+    if (missing.length) {
+      throw new Error(`الحقول المطلوبة غير مكتملة: ${missing.join(', ')}`);
+    }
+    return {
+      apiKey: String(obj.apiKey).trim(),
+      authDomain: String(obj.authDomain).trim(),
+      databaseURL: String(obj.databaseURL).trim().replace(/\/+$/, ''),
+      projectId: String(obj.projectId).trim(),
+      appId: obj.appId ? String(obj.appId).trim() : ''
+    };
+  }
+
+  function updateStatusBadge() {
+    const dot = document.getElementById('sync-dot');
+    const lbl = document.getElementById('sync-label');
+    if (!dot || !lbl) return;
+    if (connState === 'connected' && AppState.currentUserId) {
+      dot.className = 'dot-live';
+      lbl.textContent = 'متصل سحابياً ومباشر (Firebase)';
+    } else if (connState === 'connecting') {
+      dot.className = 'dot-live offline';
+      lbl.textContent = 'جاري الاتصال بخادم Firebase...';
+    } else if (connState === 'error') {
+      dot.className = 'dot-live error';
+      lbl.textContent = 'خطأ في الاتصال السحابي';
+    } else if (AppState.settings.firebaseConfig) {
+      dot.className = 'dot-live offline';
+      lbl.textContent = 'بانتظار تسجيل الدخول بحساب Google';
+    } else {
+      dot.className = 'dot-live offline';
+      lbl.textContent = 'بانتظار ربط مشروع Firebase';
+    }
+  }
+
+  async function init(cfg) {
+    if (!cfg) { connState = 'unconfigured'; updateStatusBadge(); return false; }
+    connState = 'connecting'; lastError = ''; updateStatusBadge();
+    try {
+      await ensureSDK();
+      if (window.firebase.apps && window.firebase.apps.length) {
+        const existing = window.firebase.apps[0];
+        if (existing.options.projectId !== cfg.projectId || existing.options.databaseURL !== cfg.databaseURL) {
+          await existing.delete();
+          window.firebase.initializeApp(cfg);
+        }
+      } else {
+        window.firebase.initializeApp(cfg);
+      }
+      auth = window.firebase.auth();
+      db = window.firebase.database();
+      initialized = true;
+
+      // Monitor real Firebase WebSocket connection state
+      db.ref('.info/connected').on('value', (snap) => {
+        connState = snap.val() === true ? 'connected' : 'connecting';
+        updateStatusBadge();
+      });
+
+      // Handle redirect login result (mobile WebView / Safari / Chrome mobile)
+      auth.getRedirectResult().catch((err) => {
+        if (err && err.message) { lastError = err.message; showToast(`خطأ في تسجيل الدخول: ${err.message}`, 'error'); }
+      });
+
+      auth.onAuthStateChanged(async (fbUser) => {
+        if (fbUser) {
+          await syncAuthenticatedUser(fbUser);
+          attachRealtimeListeners();
+          checkPendingInviteUrl();
+        } else {
+          detachRealtimeListeners();
+          AppState.currentUserId = null;
+          AppState.users = [];
+          AppState.groups = [];
+          AppState.topics = [];
+          AppState.invitations = [];
+          AppState.notifications = [];
+          AppState.reports = [];
+          renderAll();
+        }
+        updateStatusBadge();
+      });
+      return true;
+    } catch (err) {
+      connState = 'error';
+      lastError = err.message || 'تعذر تهيئة Firebase';
+      updateStatusBadge();
+      return false;
+    }
+  }
+
+  async function syncAuthenticatedUser(fbUser) {
+    const uidVal = fbUser.uid;
+    const baseName = fbUser.displayName || (fbUser.email ? fbUser.email.split('@')[0] : 'مستخدم اتّفق');
+    const cleanHandle = (fbUser.email ? fbUser.email.split('@')[0] : uidVal.slice(0, 8)).toLowerCase().replace(/[^a-z0-9_]/g, '_');
+    const userRef = db.ref(`ettafeq_v1/users/${uidVal}`);
+    const snap = await userRef.once('value');
+    const existing = snap.val();
+    const record = existing ? {
+      ...existing,
+      id: uidVal,
+      name: existing.name || baseName,
+      email: fbUser.email || existing.email || '',
+      photoURL: fbUser.photoURL || existing.photoURL || '',
+      lastSeenAt: new Date().toISOString()
+    } : {
+      id: uidVal,
+      name: baseName,
+      username: cleanHandle,
+      email: fbUser.email || '',
+      photoURL: fbUser.photoURL || '',
+      bio: '',
+      plan: 'free',
+      isAdmin: false,
+      createdAt: new Date().toISOString(),
+      lastSeenAt: new Date().toISOString(),
+      privacy: { allowInvites: 'everyone', showEmail: false }
+    };
+    await userRef.set(record);
+    AppState.currentUserId = uidVal;
+    if (!AppState.users.some(u => u.id === uidVal)) AppState.users.push(record);
+  }
+
+  function toArray(obj) {
+    if (!obj || typeof obj !== 'object') return [];
+    return Object.keys(obj).map(k => ({ ...obj[k], id: obj[k].id || k }));
+  }
+
+  function attachRealtimeListeners() {
+    if (listenersAttached || !db) return;
+    listenersAttached = true;
+    const root = db.ref('ettafeq_v1');
+
+    root.child('users').on('value', (snap) => {
+      AppState.users = toArray(snap.val());
+      renderAll();
+    });
+    root.child('groups').on('value', (snap) => {
+      AppState.groups = toArray(snap.val()).map(g => ({
+        ...g,
+        members: Array.isArray(g.members) ? g.members : Object.values(g.members || {}),
+        activity: Array.isArray(g.activity) ? g.activity : Object.values(g.activity || {})
+      }));
+      renderAll();
+    });
+    root.child('topics').on('value', (snap) => {
+      AppState.topics = toArray(snap.val()).map(t => ({
+        ...t,
+        participants: Array.isArray(t.participants) ? t.participants : Object.values(t.participants || {}),
+        options: Array.isArray(t.options) ? t.options : Object.values(t.options || {}),
+        votes: t.votes || {},
+        availability: t.availability || {},
+        comments: Array.isArray(t.comments) ? t.comments : Object.values(t.comments || {}).map(c => ({
+          ...c,
+          likes: Array.isArray(c.likes) ? c.likes : Object.values(c.likes || {}),
+          replies: Array.isArray(c.replies) ? c.replies : Object.values(c.replies || {})
+        }))
+      })).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      renderAll();
+    });
+    root.child('invitations').on('value', (snap) => {
+      AppState.invitations = toArray(snap.val()).sort((a, b) => new Date(b.sentAt || 0) - new Date(a.sentAt || 0));
+      renderAll();
+    });
+    root.child('notifications').on('value', (snap) => {
+      AppState.notifications = toArray(snap.val()).sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+      renderHeaderAndDock();
+    });
+    root.child('reports').on('value', (snap) => {
+      AppState.reports = toArray(snap.val()).sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+    });
+  }
+
+  function detachRealtimeListeners() {
+    if (!listenersAttached || !db) return;
+    const root = db.ref('ettafeq_v1');
+    ['users', 'groups', 'topics', 'invitations', 'notifications', 'reports'].forEach(k => root.child(k).off());
+    listenersAttached = false;
+  }
+
+  async function signInWithGoogle() {
+    if (!initialized || !auth) throw new Error('يرجى ربط إعدادات Firebase أولاً');
+    const provider = new window.firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    try {
+      await auth.signInWithPopup(provider);
+    } catch (err) {
+      if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+        await auth.signInWithRedirect(provider);
+      } else {
+        throw err;
+      }
+    }
+  }
+
+  async function signOut() {
+    if (auth) await auth.signOut();
+    AppState.currentUserId = null;
+    Nav.stack = [];
+    Nav.tab = 'home';
+    renderAll();
+  }
+
+  /* Real Server-Side Writes (Every write awaits Firebase confirmation!) */
+  async function writeTopic(topic) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/topics/${topic.id}`).set(topic);
+  }
+  async function deleteTopic(topicId) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/topics/${topicId}`).remove();
+  }
+  async function castVoteAtomic(topicId, userId, choiceArr, allowChange) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    const voteRef = db.ref(`ettafeq_v1/topics/${topicId}/votes/${userId}`);
+    const result = await voteRef.transaction((current) => {
+      if (current && !allowChange) return; // abort atomic transaction
+      return {
+        choice: [...choiceArr],
+        at: new Date().toISOString(),
+        edits: current ? (current.edits || 0) + 1 : 0
+      };
+    });
+    if (!result.committed) throw new Error('تم رفض التصويت: لا يُسمح بتكرار أو تعديل الصوت في هذا الموضوع');
+    return result.snapshot.val();
+  }
+  async function writeGroup(group) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/groups/${group.id}`).set(group);
+  }
+  async function writeInvitation(inv) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/invitations/${inv.id}`).set(inv);
+  }
+  async function writeNotification(ntf) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/notifications/${ntf.id}`).set(ntf);
+  }
+  async function writeReport(rep) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/reports/${rep.id}`).set(rep);
+  }
+  async function updateUserProfile(uidVal, patch) {
+    if (!db) throw new Error('غير متصل بخادم Firebase');
+    await db.ref(`ettafeq_v1/users/${uidVal}`).update(patch);
+  }
+
+  return {
+    parseFirebaseConfigInput, init, signInWithGoogle, signOut, updateStatusBadge,
+    writeTopic, deleteTopic, castVoteAtomic, writeGroup, writeInvitation, writeNotification, writeReport, updateUserProfile,
+    getState: () => ({ initialized, connState, lastError })
+  };
+})();
+
+/* ==========================================================================
+   7. GEMINI AI AGENT (v5.0 Auto-Heal REST Standard + Local Analysis)
+   ========================================================================== */
+const AIEngine = (() => {
+  let discoveredModels = [];
+  function normalizeModel(name) {
+    return String(name || 'gemini-2.0-flash').trim().replace(/^models\//i, '').replace(/^models\//i, '');
+  }
+  async function discoverModels(apiKey) {
+    const key = apiKey.trim();
+    const bases = ['https://generativelanguage.googleapis.com/v1beta/models', 'https://generativelanguage.googleapis.com/v1/models'];
+    for (const base of bases) {
+      try {
+        const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 15000);
+        const res = await fetch(`${base}?key=${encodeURIComponent(key)}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const valid = (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => normalizeModel(m.name));
+        valid.sort((a, b) => (b.includes('flash') ? 1 : 0) - (a.includes('flash') ? 1 : 0));
+        if (valid.length) { discoveredModels = valid; return valid; }
+      } catch (_) {}
+    }
+    return ['gemini-2.0-flash', 'gemini-1.5-flash'];
+  }
+  async function callGemini(promptText, contextSummary) {
+    const key = (AppState.settings.ai.apiKey || '').trim();
+    if (!key) return null;
+    const preferred = normalizeModel(AppState.settings.ai.model || 'gemini-2.0-flash');
+    const candidates = [preferred, ...discoveredModels.filter(m => m !== preferred)];
+    const fullPrompt = [
+      'أنت المساعد الذكي داخل منصة اتّفق (ETTAFEQ) العربية للتنسيق والتصويت الجماعي.',
+      'الضوابط الملزمة: لا تصوّت، لا تعتمد قراراً نهائياً، لا تغيّر نتيجة تصويت، أجب بالعربية الفصحى المختصرة والواضحة دون إيموجي.',
+      'السياق الحالي:', contextSummary, 'طلب المستخدم:', promptText
+    ].join('\n');
+    const contents = [{ role: 'user', parts: [{ text: fullPrompt }] }];
+    for (let i = 0; i < Math.min(candidates.length, 3); i++) {
+      const model = normalizeModel(candidates[i]);
+      try {
+        const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 60000);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents }), signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.status === 404 || res.status === 429) { if (!discoveredModels.length) await discoverModels(key); continue; }
+        if (!res.ok) continue;
+        const json = await res.json();
+        const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) { AppState.settings.ai.model = model; return { text: txt.trim(), source: `Gemini (${model})` }; }
+      } catch (_) {}
+    }
+    return null;
+  }
+  function localAnalyzeTopic(topic) {
+    const stats = computeTopicStats(topic);
+    const lines = [
+      `ملخص تحليلي للموضوع: «${topic.title}»`,
+      `نسبة المشاركة الحالية: ${fmtNum(stats.turnoutPct, 1)}% (${fmtNum(stats.votedCount)} من أصل ${fmtNum(stats.eligibleCount)} عضو مؤهل).`
+    ];
+    if (stats.totalVotes === 0) lines.push('لم تُسجّل أصوات بعد؛ يُنصح بمشاركة رمز الدعوة مع الأعضاء.');
+    else if (stats.isTie) lines.push(`يوجد تعادل حالياً بين: ${stats.leaders.map(o => `«${o.text}»`).join(' و ')} بواقع ${fmtNum(stats.topScore)} لكل خيار.`);
+    else lines.push(`الخيار المتصدر حالياً: «${stats.leaders[0].text}» بنسبة ${fmtNum(stats.leaders[0].pct, 1)}%.`);
+    if (topic.comments.length) lines.push(`عدد التعليقات في النقاش: ${fmtNum(topic.comments.length)}.`);
+    return { text: lines.join('\n'), source: 'التحليل الإحصائي الفوري' };
+  }
+  function localSuggestOptions(text) {
+    const raw = String(text || '').split(/[،,\n.;؛]| أو /).map(s => s.trim()).filter(s => s.length >= 2);
+    const out = [], seen = new Set();
+    for (const item of raw) { const n = normalizeArabic(item); if (!seen.has(n)) { seen.add(n); out.push(item); } }
+    return out.slice(0, 8);
+  }
+  return { callGemini, discoverModels, localAnalyzeTopic, localSuggestOptions };
+})();
+
+/* ==========================================================================
+   8. REAL EMPTY PRODUCTION STATE (ZERO FAKE OR SEED DATA)
+   ========================================================================== */
+function createEmptyState() {
+  return {
+    version: '2.0.0',
+    currentUserId: null,
+    users: [],
+    groups: [],
+    topics: [],
+    invitations: [],
+    notifications: [],
+    trash: [],
+    reports: [],
+    auditLog: [],
+    settings: {
+      theme: 'light',
+      accent: 'ocean',
+      reducedMotion: false,
+      sound: true,
+      haptics: true,
+      firebaseConfig: {
+        apiKey: "AIzaSyCPeg9TMSHKvpL2eCPoBx0w1UN2biBrIsU",
+        authDomain: "ettafeq.firebaseapp.com",
+        databaseURL: "https://ettafeq-default-rtdb.firebaseio.com",
+        projectId: "ettafeq",
+        storageBucket: "ettafeq.firebasestorage.app",
+        messagingSenderId: "503603045375",
+        appId: "1:503603045375:web:5348cc9ad5d5c9366ffdca",
+        measurementId: "G-ZXZDH9SCKB"
+      },
+      ai: { apiKey: '', model: 'gemini-2.0-flash' }
+    }
+  };
+}
+
+let AppState = createEmptyState();
+
+const Nav = {
+  tab: 'home',
+  stack: [],
+  lastBackTap: 0,
+  topicFilter: { q: '', status: 'all', category: 'all', sort: 'newest' },
+  wizard: null
+};
+
+async function saveLocalSettings() {
+  await StorageEngine.save({
+    settings: AppState.settings,
+    trash: AppState.trash,
+    auditLog: AppState.auditLog
+  });
+}
+
+/* ==========================================================================
+   9. CORE BUSINESS LOGIC
+   ========================================================================== */
+function getCurrentUser() { return AppState.users.find(u => u.id === AppState.currentUserId) || null; }
+function getUser(id) { return AppState.users.find(u => u.id === id) || null; }
+function getUserName(id) { const u = getUser(id); return u ? u.name : 'مستخدم'; }
+function getGroup(id) { return AppState.groups.find(g => g.id === id) || null; }
+
+function logAudit(action) {
+  AppState.auditLog.unshift({ id: uid('aud'), actorId: AppState.currentUserId, action, at: new Date().toISOString() });
+  if (AppState.auditLog.length > 250) AppState.auditLog.length = 250;
+  saveLocalSettings();
+}
+
+async function sendRealNotif(userId, type, title, body, targetTopicId = null) {
+  if (!userId || userId === AppState.currentUserId) return;
+  try {
+    await FirebaseEngine.writeNotification({
+      id: uid('ntf'), userId, type, title, body, targetTopicId, read: false, at: new Date().toISOString()
+    });
+  } catch (_) {}
+}
+
+function checkDeadlines() {
+  const now = Date.now();
+  AppState.topics.forEach(t => {
+    if ((t.status === 'voting' || t.status === 'open') && t.deadline && new Date(t.deadline).getTime() <= now) {
+      t.status = 'ended';
+    }
+  });
+}
+
+function computeTopicStats(topic) {
+  const approvedOpts = (topic.options || []).filter(o => o.approved !== false);
+  const eligibleSet = new Set(topic.participants || []);
+  const votesObj = topic.votes || {};
+  const validVoterIds = Object.keys(votesObj).filter(id => eligibleSet.has(id) && Array.isArray(votesObj[id].choice) && votesObj[id].choice.length > 0);
+  const votedCount = validVoterIds.length;
+  const eligibleCount = Math.max(eligibleSet.size, votedCount);
+  const notVotedCount = Math.max(0, eligibleCount - votedCount);
+  const turnoutPct = eligibleCount > 0 ? (votedCount / eligibleCount) * 100 : 0;
+
+  const scores = {}, votersByOpt = {};
+  approvedOpts.forEach(o => { scores[o.id] = 0; votersByOpt[o.id] = []; });
+
+  let totalScoreSum = 0;
+  validVoterIds.forEach(id => {
+    const ch = votesObj[id].choice;
+    if (topic.voteMode === 'ranked') {
+      const n = approvedOpts.length;
+      ch.forEach((optId, idx) => {
+        if (scores[optId] !== undefined) {
+          const pts = Math.max(1, n - idx);
+          scores[optId] += pts; totalScoreSum += pts; votersByOpt[optId].push(id);
+        }
+      });
+    } else {
+      ch.forEach(optId => {
+        if (scores[optId] !== undefined) { scores[optId] += 1; totalScoreSum += 1; votersByOpt[optId].push(id); }
+      });
+    }
+  });
+
+  const breakdown = approvedOpts.map(o => {
+    const score = scores[o.id] || 0;
+    const pct = topic.voteMode === 'ranked'
+      ? (totalScoreSum > 0 ? (score / totalScoreSum) * 100 : 0)
+      : (votedCount > 0 ? (score / votedCount) * 100 : 0);
+    return { ...o, score, pct, voters: votersByOpt[o.id] || [] };
+  });
+
+  const maxScore = breakdown.reduce((m, b) => Math.max(m, b.score), 0);
+  const leaders = maxScore > 0 ? breakdown.filter(b => b.score === maxScore) : [];
+  const isTie = leaders.length > 1;
+  const quorumMet = !topic.minParticipation || votedCount >= topic.minParticipation;
+  return { breakdown, votedCount, eligibleCount, notVotedCount, turnoutPct, totalVotes: votedCount, totalScoreSum, topScore: maxScore, leaders, isTie, quorumMet };
+}
+
+function canUserVote(topic, userId) {
+  if (!topic || !userId) return { ok: false, reason: 'الموضوع غير متاح' };
+  if (topic.status !== 'voting' && topic.status !== 'open') return { ok: false, reason: `التصويت غير متاح حالياً (${STATUS_META[topic.status]?.label || topic.status})` };
+  if (topic.deadline && new Date(topic.deadline).getTime() <= Date.now()) return { ok: false, reason: 'انتهى الموعد النهائي للتصويت' };
+  if (!(topic.participants || []).includes(userId)) return { ok: false, reason: 'لست ضمن المشاركين المصرح لهم في هذا الموضوع' };
+  const existing = topic.votes && topic.votes[userId];
+  if (existing && !topic.allowChange) return { ok: false, reason: 'لقد أرسلت صوتك بالفعل ولا يسمح هذا الموضوع بتعديل التصويت' };
+  return { ok: true, isEdit: !!existing };
+}
+
+function checkPendingInviteUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get('invite') || '').trim().toUpperCase();
+    if (!code || !AppState.currentUserId) return;
+    const topic = AppState.topics.find(t => (t.code || '').toUpperCase() === code);
+    if (topic) {
+      if (!topic.participants.includes(AppState.currentUserId)) {
+        topic.participants.push(AppState.currentUserId);
+        FirebaseEngine.writeTopic(topic).catch(() => {});
+      }
+      pushView('topic_detail', { topicId: topic.id });
+    }
+  } catch (_) {}
+}
+
+/* ==========================================================================
+   10. TOASTS & UNIFIED MODAL SYSTEM (MW10)
+   ========================================================================== */
+function showToast(msg, type = 'info') {
+  const wrap = document.getElementById('toast-container');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  const ico = type === 'success' ? ICONS.check : type === 'error' ? ICONS.x : ICONS.bell;
+  el.innerHTML = `<span style="display:grid;place-items:center">${ico}</span><span>${esc(msg)}</span>`;
+  wrap.appendChild(el);
+  if (type === 'success') { SoundFX.play('success'); SoundFX.vibrate(15); }
+  else if (type === 'error') { SoundFX.play('error'); SoundFX.vibrate([18, 30, 18]); }
+  else SoundFX.play('tap');
+  setTimeout(() => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; el.style.transition = 'all 0.2s';
+    setTimeout(() => el.remove(), 220);
+  }, 3400);
+}
+
+function openModal({ title, bodyHtml, footHtml = '', onMount = null, dismissible = true }) {
+  const root = document.getElementById('modal-root');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'modal-backdrop';
+  backdrop.innerHTML = `
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <div class="modal-head">
+        <h3 class="modal-title">${esc(title)}</h3>
+        ${dismissible ? `<button class="icon-btn" data-close-modal aria-label="إغلاق">${ICONS.x}</button>` : ''}
+      </div>
+      <div class="modal-body">${bodyHtml}</div>
+      ${footHtml ? `<div class="modal-foot">${footHtml}</div>` : ''}
+    </div>
+  `;
+  function close() { backdrop.remove(); }
+  backdrop.addEventListener('click', (e) => {
+    if (dismissible && e.target === backdrop) close();
+    if (e.target.closest('[data-close-modal]')) close();
+  });
+  root.appendChild(backdrop);
+  if (onMount) onMount(backdrop, close);
+  return close;
+}
+
+function confirmDialog({ title, message, confirmLabel = 'تأكيد', danger = false }) {
+  return new Promise((resolve) => {
+    openModal({
+      title,
+      bodyHtml: `<p style="margin:0;line-height:1.65;color:var(--ink-2)">${esc(message)}</p>`,
+      footHtml: `<button class="btn btn-glass btn-sm" data-ans="no">إلغاء</button><button class="btn ${danger ? 'btn-danger' : 'btn-primary'} btn-sm" data-ans="yes">${esc(confirmLabel)}</button>`,
+      onMount(el, close) {
+        el.querySelector('[data-ans="no"]').onclick = () => { close(); resolve(false); };
+        el.querySelector('[data-ans="yes"]').onclick = () => { close(); resolve(true); };
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   11. NAVIGATION & MOBILE BACK-BUTTON HANDLER
+   ========================================================================== */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', AppState.settings.theme);
+  document.documentElement.setAttribute('data-accent', AppState.settings.accent);
+  document.documentElement.setAttribute('data-motion', AppState.settings.reducedMotion ? 'reduced' : 'normal');
+  const btn = document.getElementById('btn-theme');
+  if (btn) btn.innerHTML = AppState.settings.theme === 'dark' ? ICONS.sun : ICONS.moon;
+}
+
+function navigateTab(tab) {
+  SoundFX.play('tap'); SoundFX.vibrate(8);
+  Nav.tab = tab; Nav.stack = [];
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  renderAll();
+}
+
+function pushView(view, params = {}) {
+  SoundFX.play('tap'); SoundFX.vibrate(8);
+  Nav.stack.push({ view, params });
+  try { history.pushState({ depth: Nav.stack.length }, ''); } catch (_) {}
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  renderAll();
+}
+
+function popView() {
+  const modalRoot = document.getElementById('modal-root');
+  if (modalRoot && modalRoot.lastElementChild) { modalRoot.lastElementChild.remove(); return true; }
+  if (Nav.stack.length > 0) { Nav.stack.pop(); renderAll(); return true; }
+  if (Nav.tab !== 'home') { Nav.tab = 'home'; renderAll(); return true; }
+  const now = Date.now();
+  if (now - Nav.lastBackTap < 2200) showToast('يمكنك إغلاق التطبيق الآن بأمان', 'info');
+  else { Nav.lastBackTap = now; showToast('اضغط زر الرجوع مرة أخرى للخروج من اتّفق', 'warning'); }
+  return false;
+}
+
+window.addEventListener('popstate', () => popView());
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { const r = document.getElementById('modal-root'); if (r && r.lastElementChild) r.lastElementChild.remove(); }
+});
+
+/* ==========================================================================
+   12. RENDERING ENGINE & REAL AUTH GATE (ZERO MOCK ACCESS)
+   ========================================================================== */
+function renderHeaderAndDock() {
+  const user = getCurrentUser();
+  const dock = document.getElementById('bottom-dock');
+  const notifBtn = document.getElementById('btn-notif');
+  const backBtn = document.getElementById('btn-back');
+  const titleEl = document.getElementById('header-title');
+
+  if (!user) {
+    dock.classList.add('hidden');
+    notifBtn.style.display = 'none';
+    backBtn.style.display = 'none';
+    titleEl.textContent = 'اتّفق | ETTAFEQ';
+    FirebaseEngine.updateStatusBadge();
+    return;
+  }
+
+  dock.classList.remove('hidden');
+  notifBtn.style.display = 'grid';
+
+  const unreadNotifs = AppState.notifications.filter(n => n.userId === user.id && !n.read).length;
+  const pendingInvites = AppState.invitations.filter(i => i.toUserId === user.id && i.status === 'pending').length;
+  const topView = Nav.stack[Nav.stack.length - 1];
+
+  if (topView) {
+    backBtn.style.display = 'grid';
+    backBtn.innerHTML = ICONS.back;
+    const mapTitle = {
+      topic_detail: 'تفاصيل الموضوع', create_topic: 'إنشاء موضوع جديد', group_detail: 'تفاصيل المجموعة',
+      admin_panel: 'لوحة الإدارة المركزية', settings_cloud: 'الربط السحابي والذكاء الاصطناعي',
+      trash_bin: 'سلة المحذوفات (90 يوماً)', audit_log: 'سجل العمليات والأمان', about: 'حول اتّفق — MW10'
+    };
+    titleEl.textContent = mapTitle[topView.view] || 'اتّفق';
+  } else {
+    backBtn.style.display = 'none';
+    const tabNames = { home: 'اتّفق', topics: 'مواضيعي', invites: 'الدعوات', groups: 'المجموعات', decisions: 'سجل القرارات', profile: 'حسابي' };
+    titleEl.textContent = tabNames[Nav.tab] || 'اتّفق';
+  }
+
+  notifBtn.innerHTML = ICONS.bell + (unreadNotifs > 0 ? `<span class="badge-dot num">${fmtNum(unreadNotifs)}</span>` : '');
+
+  const items = [
+    { id: 'home', label: 'الرئيسية', ico: ICONS.home },
+    { id: 'topics', label: 'مواضيعي', ico: ICONS.topics },
+    { id: 'invites', label: 'الدعوات', ico: ICONS.invites, badge: pendingInvites },
+    { id: 'groups', label: 'المجموعات', ico: ICONS.groups },
+    { id: 'profile', label: 'حسابي', ico: ICONS.profile }
+  ];
+  dock.innerHTML = items.map(it => `
+    <button class="dock-item ${!topView && Nav.tab === it.id ? 'active' : ''}" data-tab="${it.id}">
+      ${it.ico}<span>${it.label}</span>
+      ${it.badge ? `<span class="dock-badge num">${fmtNum(it.badge)}</span>` : ''}
+    </button>
+  `).join('');
+  dock.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => navigateTab(b.dataset.tab));
+  FirebaseEngine.updateStatusBadge();
+}
+
+function renderAll() {
+  checkDeadlines();
+  renderHeaderAndDock();
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  const main = document.getElementById('app-main');
+  main.innerHTML = '';
+  const container = document.createElement('div');
+  container.className = 'view-enter';
+
+  if (!AppState.currentUserId) {
+    renderAuthGate(container);
+    main.appendChild(container);
+    return;
+  }
+
+  const topView = Nav.stack[Nav.stack.length - 1];
+  if (topView) {
+    if (topView.view === 'topic_detail') renderTopicDetail(container, topView.params.topicId);
+    else if (topView.view === 'create_topic') renderCreateWizard(container);
+    else if (topView.view === 'group_detail') renderGroupDetail(container, topView.params.groupId);
+    else if (topView.view === 'admin_panel') renderAdminPanel(container);
+    else if (topView.view === 'settings_cloud') renderCloudAndAISettings(container);
+    else if (topView.view === 'trash_bin') renderTrashBin(container);
+    else if (topView.view === 'audit_log') renderAuditLog(container);
+    else if (topView.view === 'about') renderAboutPage(container);
+  } else {
+    if (Nav.tab === 'home') renderHome(container);
+    else if (Nav.tab === 'topics') renderTopicsList(container);
+    else if (Nav.tab === 'invites') renderInvitations(container);
+    else if (Nav.tab === 'groups') renderGroups(container);
+    else if (Nav.tab === 'decisions') renderDecisions(container);
+    else if (Nav.tab === 'profile') renderProfile(container);
+  }
+  main.appendChild(container);
+}
+
+/* ==========================================================================
+   12B. REAL AUTH & FIREBASE CONNECTION GATE (100% PRODUCTION — ZERO FAKE DATA)
+   ========================================================================== */
+function renderAuthGate(el) {
+  const cfg = AppState.settings.firebaseConfig;
+  const fbStatus = FirebaseEngine.getState();
+
+  el.innerHTML = `
+    <div class="auth-gate">
+      <div class="glass-card" style="text-align:center;padding:24px 18px">
+        <div class="brand-logo" style="width:58px;height:58px;border-radius:18px;margin:0 auto 12px">${ICONS.logo}</div>
+        <h2 style="margin:0;font-size:21px;font-weight:900">اتّفق | ETTAFEQ</h2>
+        <p class="muted mt-8" style="line-height:1.65;max-width:460px;margin-inline:auto">
+          منصة حقيقية للتنسيق والتصويت الجماعي المباشر. لا توجد بيانات افتراضية أو حسابات وهمية؛ جميع الحسابات والمواضيع والأصوات تُحفظ وتُزامَن لحظياً عبر مشروع <strong>Google Firebase</strong> الخاص بك.
+        </p>
+
+        ${cfg ? `
+          <div class="mt-16" style="padding:12px;border-radius:var(--radius-sm);background:var(--success-soft);color:var(--success);font-size:12.5px;font-weight:700">
+            تم ربط مشروع Firebase: <span dir="ltr">${esc(cfg.projectId)}</span>
+          </div>
+          <div class="mt-16" style="display:flex;flex-direction:column;gap:10px;align-items:center">
+            <button class="btn btn-google" id="btn-google-login" style="min-width:260px;height:48px;font-size:14.5px">
+              ${ICONS.google}<span>تسجيل الدخول بحساب Google</span>
+            </button>
+            <button class="btn btn-glass btn-xs" id="btn-edit-fb">تعديل إعدادات Firebase</button>
+          </div>
+        ` : ''}
+        ${fbStatus.lastError ? `<div class="mt-12" style="padding:10px;border-radius:var(--radius-sm);background:var(--danger-soft);color:var(--danger);font-size:12px;font-weight:700">${esc(fbStatus.lastError)}</div>` : ''}
+      </div>
+
+      <div class="glass-card" id="fb-setup-card" style="${cfg ? 'display:none' : ''}">
+        <div class="flex-between">
+          <h3 class="section-title" style="display:flex;align-items:center;gap:6px">${ICONS.cloud}<span>ربط مشروع Firebase الحقيقي (مرة واحدة فقط)</span></h3>
+          <button class="btn btn-glass btn-xs" id="btn-show-rules">${ICONS.shield}<span>قواعد الأمان</span></button>
+        </div>
+
+        <div class="mt-12" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--ink-2);line-height:1.6">
+          <div class="flex-row" style="align-items:flex-start"><span class="step-pill num">1</span><span>افتح <strong>console.firebase.google.com</strong> وأنشئ مشروعاً مجانياً باسم <strong>ETTAFEQ</strong>.</span></div>
+          <div class="flex-row" style="align-items:flex-start"><span class="step-pill num">2</span><span>من قائمة <strong>Authentication</strong> فعّل مزوّد <strong>Google</strong>، وأضف نطاق الاستضافة في Authorized Domains.</span></div>
+          <div class="flex-row" style="align-items:flex-start"><span class="step-pill num">3</span><span>من قائمة <strong>Realtime Database</strong> أنشئ قاعدة البيانات وانسخ <strong>قواعد الأمان</strong> من الزر أعلاه.</span></div>
+          <div class="flex-row" style="align-items:flex-start"><span class="step-pill num">4</span><span>من <strong>Project Settings ← Web App</strong> انسخ كائن <code>firebaseConfig</code> والصقه بالأسفل.</span></div>
+        </div>
+
+        <div class="field mt-12">
+          <label>إعدادات Firebase (JSON أو كائن firebaseConfig مباشرة) <span class="req">*</span></label>
+          <textarea class="textarea" id="fb-cfg-input" dir="ltr" style="min-height:128px;font-family:monospace;font-size:12px" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-app.firebaseapp.com",
+  "databaseURL": "https://your-app-default-rtdb.firebaseio.com",
+  "projectId": "your-app"
+}'>${cfg ? esc(JSON.stringify(cfg, null, 2)) : ''}</textarea>
+        </div>
+
+        <div class="flex-between">
+          <span class="muted" style="font-size:11.5px">تُحفظ الإعدادات محلياً على جهازك لفتح التطبيق مباشرة لاحقاً</span>
+          <button class="btn btn-accent btn-sm" id="btn-save-fb">${ICONS.check}<span>حفظ والاتصال بـ Firebase</span></button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const gBtn = el.querySelector('#btn-google-login');
+  if (gBtn) {
+    gBtn.onclick = async () => {
+      gBtn.disabled = true;
+      try {
+        await FirebaseEngine.signInWithGoogle();
+      } catch (err) {
+        showToast(err.message || 'تعذر تسجيل الدخول بحساب Google', 'error');
+      } finally {
+        gBtn.disabled = false;
+      }
+    };
+  }
+
+  const editBtn = el.querySelector('#btn-edit-fb');
+  if (editBtn) {
+    editBtn.onclick = () => {
+      const card = el.querySelector('#fb-setup-card');
+      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+    };
+  }
+
+  el.querySelector('#btn-show-rules').onclick = () => openFirebaseRulesModal();
+
+  el.querySelector('#btn-save-fb').onclick = async (e) => {
+    const btn = e.currentTarget;
+    const raw = el.querySelector('#fb-cfg-input').value;
+    try {
+      const parsed = FirebaseEngine.parseFirebaseConfigInput(raw);
+      btn.disabled = true;
+      btn.textContent = 'جاري الاتصال...';
+      AppState.settings.firebaseConfig = parsed;
+      await saveLocalSettings();
+      const ok = await FirebaseEngine.init(parsed);
+      if (ok) {
+        showToast('تم ربط مشروع Firebase بنجاح — سجل الدخول الآن بحساب Google', 'success');
+        renderAll();
+      } else {
+        showToast('تعذر الاتصال؛ تحقق من صحة الإعدادات والاتصال بالإنترنت', 'error');
+        btn.disabled = false;
+        btn.innerHTML = `${ICONS.check}<span>حفظ والاتصال بـ Firebase</span>`;
+      }
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  };
+}
+
+function openFirebaseRulesModal() {
+  openModal({
+    title: 'قواعد أمان Firebase Realtime Database',
+    bodyHtml: `
+      <p class="muted" style="margin:0 0 8px;line-height:1.6">الصق هذه القواعد في تبويب <strong>Rules</strong> داخل Realtime Database لحماية البيانات ومنع التصويت نيابةً عن مستخدم آخر:</p>
+      <pre class="code-block">${esc(RECOMMENDED_FIREBASE_RULES)}</pre>
+    `,
+    footHtml: `<button class="btn btn-glass btn-sm" data-close-modal>إغلاق</button><button class="btn btn-accent btn-sm" id="copy-rules-btn">${ICONS.copy}<span>نسخ القواعد</span></button>`,
+    onMount(m) {
+      m.querySelector('#copy-rules-btn').onclick = () => copyText(RECOMMENDED_FIREBASE_RULES).then(() => showToast('تم نسخ قواعد الأمان', 'success'));
+    }
+  });
+}
+
+/* ==========================================================================
+   13. VIEW: HOME DASHBOARD (4.1)
+   ========================================================================== */
+function renderHome(el) {
+  const user = getCurrentUser();
+  const myTopics = AppState.topics.filter(t => t.ownerId === user.id || (t.participants || []).includes(user.id));
+  const activeTopics = myTopics.filter(t => t.status === 'voting' || t.status === 'open');
+  const waitingMyVote = activeTopics.filter(t => !(t.votes && t.votes[user.id]));
+  const pendingInvites = AppState.invitations.filter(i => i.toUserId === user.id && i.status === 'pending');
+  const decidedTopics = myTopics.filter(t => t.status === 'decided');
+  const myGroups = AppState.groups.filter(g => g.members.some(m => m.userId === user.id));
+
+  el.innerHTML = `
+    <div class="glass-card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div class="flex-row">
+        ${renderAvatar(user, 'lg')}
+        <div>
+          <div class="muted" style="font-weight:700">مرحباً، ${esc(user.name)}</div>
+          <h2 style="margin:3px 0 3px;font-size:18.5px;font-weight:900">اتّفق يجمعكم على قرار واحد</h2>
+          <div class="muted">لديك <strong class="num">${fmtNum(waitingMyVote.length)}</strong> تصويتات بانتظارك و <strong class="num">${fmtNum(pendingInvites.length)}</strong> دعوات واردة</div>
+        </div>
+      </div>
+      <div class="flex-row">
+        <button class="btn btn-accent" id="home-create-btn">${ICONS.plus}<span>موضوع جديد</span></button>
+        <button class="btn btn-glass btn-sm" id="home-join-code">${ICONS.share}<span>انضمام برمز</span></button>
+      </div>
+    </div>
+
+    <div class="bento-kpi mt-12">
+      <div class="glass-card kpi-card clickable" data-go-tab="topics">
+        <div class="kpi-top"><span class="kpi-lbl">المواضيع النشطة</span><span class="kpi-ico">${ICONS.topics}</span></div>
+        <div class="kpi-val num">${fmtNum(activeTopics.length)}</div>
+      </div>
+      <div class="glass-card kpi-card clickable" id="kpi-waiting">
+        <div class="kpi-top"><span class="kpi-lbl">تنتظر تصويتك</span><span class="kpi-ico" style="background:var(--warning-soft);color:var(--warning)">${ICONS.clock}</span></div>
+        <div class="kpi-val num">${fmtNum(waitingMyVote.length)}</div>
+      </div>
+      <div class="glass-card kpi-card clickable" data-go-tab="invites">
+        <div class="kpi-top"><span class="kpi-lbl">الدعوات الواردة</span><span class="kpi-ico" style="background:var(--info-soft);color:var(--info)">${ICONS.invites}</span></div>
+        <div class="kpi-val num">${fmtNum(pendingInvites.length)}</div>
+      </div>
+      <div class="glass-card kpi-card clickable" id="kpi-decisions">
+        <div class="kpi-top"><span class="kpi-lbl">قرارات معتمدة</span><span class="kpi-ico" style="background:var(--success-soft);color:var(--success)">${ICONS.decisions}</span></div>
+        <div class="kpi-val num">${fmtNum(decidedTopics.length)}</div>
+      </div>
+    </div>
+
+    ${waitingMyVote.length ? `
+      <div class="section-head"><h3 class="section-title">تصويتات تنتظر مشاركتك</h3></div>
+      <div class="cards-grid cols-2" id="home-waiting-list"></div>
+    ` : ''}
+
+    <div class="section-head">
+      <h3 class="section-title">المواضيع النشطة</h3>
+      <button class="btn btn-glass btn-xs" data-go-tab="topics">عرض الكل</button>
+    </div>
+    <div class="cards-grid cols-2" id="home-active-list"></div>
+
+    <div class="section-head">
+      <h3 class="section-title">مجموعاتك</h3>
+      <button class="btn btn-glass btn-xs" data-go-tab="groups">إدارة المجموعات</button>
+    </div>
+    <div class="chip-row" id="home-groups-row"></div>
+
+    <div class="section-head">
+      <h3 class="section-title">سجل القرارات المعتمدة</h3>
+      <button class="btn btn-glass btn-xs" id="home-all-decisions">عرض السجل</button>
+    </div>
+    <div class="cards-grid" id="home-decisions-list"></div>
+  `;
+
+  el.querySelector('#home-create-btn').onclick = () => startCreateWizard();
+  el.querySelector('#home-join-code').onclick = () => openJoinByCodeModal();
+  el.querySelector('#kpi-decisions').onclick = () => navigateTab('decisions');
+  el.querySelector('#home-all-decisions').onclick = () => navigateTab('decisions');
+  el.querySelector('#kpi-waiting').onclick = () => { Nav.topicFilter.status = 'voting'; navigateTab('topics'); };
+  el.querySelectorAll('[data-go-tab]').forEach(b => b.onclick = () => navigateTab(b.dataset.goTab));
+
+  const wList = el.querySelector('#home-waiting-list');
+  if (wList) waitingMyVote.slice(0, 4).forEach(t => wList.appendChild(buildTopicCard(t)));
+
+  const aList = el.querySelector('#home-active-list');
+  if (activeTopics.length) activeTopics.slice(0, 4).forEach(t => aList.appendChild(buildTopicCard(t)));
+  else aList.innerHTML = `<div class="glass-card empty-state" style="grid-column:1/-1"><div class="empty-ico">${ICONS.topics}</div><div>لا توجد مواضيع نشطة بعد. أنشئ أول موضوع جماعي أو انضم برمز دعوة.</div></div>`;
+
+  const gRow = el.querySelector('#home-groups-row');
+  if (myGroups.length) {
+    myGroups.forEach(g => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.innerHTML = `${ICONS.groups}<span>${esc(g.name)}</span><span class="num" style="opacity:.7">(${fmtNum(g.members.length)})</span>`;
+      b.onclick = () => pushView('group_detail', { groupId: g.id });
+      gRow.appendChild(b);
+    });
+  } else {
+    gRow.innerHTML = `<span class="muted">لم تنضم إلى أي مجموعة بعد.</span>`;
+  }
+
+  const dList = el.querySelector('#home-decisions-list');
+  if (decidedTopics.length) decidedTopics.slice(0, 2).forEach(t => dList.appendChild(buildTopicCard(t)));
+  else dList.innerHTML = `<div class="glass-card muted">لم يتم اعتماد قرارات نهائية بعد.</div>`;
+}
+
+function buildTopicCard(t) {
+  const stats = computeTopicStats(t);
+  const st = STATUS_META[t.status] || STATUS_META.voting;
+  const grp = getGroup(t.groupId);
+  const myVoted = !!(t.votes && t.votes[AppState.currentUserId]);
+  const card = document.createElement('div');
+  card.className = 'glass-card clickable';
+  card.innerHTML = `
+    <div class="flex-between">
+      <span class="pill-badge ${st.cls}">${st.label}</span>
+      <span class="muted" style="display:inline-flex;align-items:center;gap:4px">${ICONS.clock}<span>${esc(timeLeftLabel(t.deadline))}</span></span>
+    </div>
+    <h4 style="margin:10px 0 5px;font-size:15.5px;font-weight:800;line-height:1.4">${esc(t.title)}</h4>
+    ${t.desc ? `<p class="muted" style="margin:0 0 10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(t.desc)}</p>` : ''}
+    <div class="flex-row" style="margin-bottom:10px">
+      <span class="pill-badge st-draft">${esc(t.category)}</span>
+      ${grp ? `<span class="pill-badge st-open">${esc(grp.name)}</span>` : ''}
+      ${t.secret ? `<span class="pill-badge st-draft">${ICONS.lock}<span>سري</span></span>` : ''}
+      ${t.isMeeting ? `<span class="pill-badge st-open">${ICONS.calendar}<span>موعد</span></span>` : ''}
+      ${myVoted ? `<span class="pill-badge st-decided">${ICONS.check}<span>صوّتّ</span></span>` : ''}
+    </div>
+    <div class="flex-between" style="font-size:12px;color:var(--ink-3);margin-bottom:6px">
+      <span>المشاركة: <strong class="num" style="color:var(--ink)">${fmtNum(stats.votedCount)}/${fmtNum(stats.eligibleCount)}</strong> (<span class="num">${fmtNum(stats.turnoutPct, 0)}%</span>)</span>
+      <span>${VOTE_MODES[t.voteMode]?.label || ''}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, stats.turnoutPct)}%"></div></div>
+  `;
+  card.onclick = () => pushView('topic_detail', { topicId: t.id });
+  return card;
+}
+
+/* ==========================================================================
+   14. VIEW: MY TOPICS (4.2)
+   ========================================================================== */
+function renderTopicsList(el) {
+  const user = getCurrentUser();
+  const f = Nav.topicFilter;
+  const qNorm = normalizeArabic(f.q);
+
+  let list = AppState.topics.filter(t => t.ownerId === user.id || (t.participants || []).includes(user.id));
+  if (f.status !== 'all') list = list.filter(t => t.status === f.status);
+  if (f.category !== 'all') list = list.filter(t => t.category === f.category);
+  if (qNorm) {
+    list = list.filter(t =>
+      normalizeArabic(t.title).includes(qNorm) || normalizeArabic(t.desc).includes(qNorm) ||
+      normalizeArabic(t.category).includes(qNorm) || normalizeArabic(t.code).includes(qNorm)
+    );
+  }
+  if (f.sort === 'newest') list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  else if (f.sort === 'deadline') list.sort((a, b) => new Date(a.deadline || 8e15) - new Date(b.deadline || 8e15));
+  else if (f.sort === 'votes') list.sort((a, b) => computeTopicStats(b).votedCount - computeTopicStats(a).votedCount);
+
+  el.innerHTML = `
+    <div class="flex-between">
+      <div class="search-box" style="flex:1;min-width:210px">
+        ${ICONS.search}
+        <input id="topics-search" type="search" placeholder="ابحث بالعنوان أو الرمز أو التصنيف..." value="${esc(f.q)}">
+      </div>
+      <button class="btn btn-accent btn-sm" id="topics-new-btn">${ICONS.plus}<span>موضوع جديد</span></button>
+    </div>
+
+    <div class="chip-row mt-12" id="status-chips">
+      ${[['all', 'الكل'], ['voting', 'قيد التصويت'], ['open', 'مفتوح'], ['ended', 'منتهي'], ['decided', 'معتمد'], ['draft', 'مسودة'], ['archived', 'مؤرشف']].map(([k, lbl]) => `
+        <button class="chip ${f.status === k ? 'active' : ''}" data-st="${k}">${lbl}</button>
+      `).join('')}
+    </div>
+
+    <div class="flex-between mt-8" style="gap:8px">
+      <select class="select" id="cat-filter" style="flex:1;padding:8px 12px">
+        <option value="all">كل التصنيفات</option>
+        ${CATEGORIES.map(c => `<option value="${esc(c)}" ${f.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+      </select>
+      <select class="select" id="sort-filter" style="flex:1;padding:8px 12px">
+        <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>الأحدث أولاً</option>
+        <option value="deadline" ${f.sort === 'deadline' ? 'selected' : ''}>الأقرب انتهاءً</option>
+        <option value="votes" ${f.sort === 'votes' ? 'selected' : ''}>الأكثر مشاركة</option>
+      </select>
+    </div>
+
+    <div class="cards-grid cols-2 mt-12" id="topics-grid"></div>
+  `;
+
+  el.querySelector('#topics-new-btn').onclick = () => startCreateWizard();
+  el.querySelector('#topics-search').oninput = (e) => { Nav.topicFilter.q = e.target.value; renderCurrentView(); };
+  el.querySelectorAll('#status-chips [data-st]').forEach(b => b.onclick = () => { Nav.topicFilter.status = b.dataset.st; renderCurrentView(); });
+  el.querySelector('#cat-filter').onchange = (e) => { Nav.topicFilter.category = e.target.value; renderCurrentView(); };
+  el.querySelector('#sort-filter').onchange = (e) => { Nav.topicFilter.sort = e.target.value; renderCurrentView(); };
+
+  const grid = el.querySelector('#topics-grid');
+  if (list.length) list.forEach(t => grid.appendChild(buildTopicCard(t)));
+  else grid.innerHTML = `<div class="glass-card empty-state" style="grid-column:1/-1"><div class="empty-ico">${ICONS.topics}</div><div>لا توجد مواضيع مطابقة حالياً</div></div>`;
+}
+
+/* ==========================================================================
+   15. VIEW: TOPIC DETAIL, ATOMIC REAL-TIME VOTING, MEETINGS, AI & DISCUSSION
+   ========================================================================== */
+function renderTopicDetail(el, topicId) {
+  const topic = AppState.topics.find(t => t.id === topicId);
+  if (!topic) {
+    el.innerHTML = `<div class="glass-card empty-state"><div>الموضوع غير موجود أو تم حذفه.</div></div>`;
+    return;
+  }
+
+  const user = getCurrentUser();
+  const isOwner = topic.ownerId === user.id;
+  const stats = computeTopicStats(topic);
+  const votePerm = canUserVote(topic, user.id);
+  const myExisting = topic.votes?.[user.id]?.choice || [];
+  const canSeeResults = topic.showLiveResults || topic.status === 'ended' || topic.status === 'decided' || isOwner;
+  const st = STATUS_META[topic.status] || STATUS_META.voting;
+  const grp = getGroup(topic.groupId);
+
+  let selectedChoices = [...myExisting];
+  if (topic.voteMode === 'ranked' && selectedChoices.length === 0) selectedChoices = stats.breakdown.map(o => o.id);
+  const pendingOptions = (topic.options || []).filter(o => o.approved === false);
+
+  el.innerHTML = `
+    <div class="glass-card">
+      <div class="flex-between">
+        <div class="flex-row">
+          <span class="pill-badge ${st.cls}">${st.label}</span>
+          <span class="pill-badge st-draft">${esc(topic.category)}</span>
+          ${grp ? `<span class="pill-badge st-open">${esc(grp.name)}</span>` : ''}
+        </div>
+        <button class="btn btn-glass btn-xs" id="btn-share-topic">${ICONS.share}<span>مشاركة (${esc(topic.code)})</span></button>
+      </div>
+
+      <h2 style="margin:12px 0 6px;font-size:19px;font-weight:900;line-height:1.4">${esc(topic.title)}</h2>
+      ${topic.desc ? `<p style="margin:0 0 12px;color:var(--ink-2);line-height:1.65;font-size:14px">${esc(topic.desc)}</p>` : ''}
+
+      <div class="flex-row muted" style="font-size:12px">
+        <span>المنشئ: <strong style="color:var(--ink)">${esc(getUserName(topic.ownerId))}</strong></span>
+        <span>•</span>
+        <span>${topic.secret ? 'تصويت سري (هوية المصوت محمية)' : 'تصويت ظاهر للمشاركين'}</span>
+        <span>•</span>
+        <span>الموعد النهائي: <strong class="num" style="color:var(--ink)">${fmtDate(topic.deadline)}</strong></span>
+      </div>
+
+      <div class="divider"></div>
+      <div class="flex-between" style="font-size:12.5px">
+        <span>المشاركة: <strong class="num">${fmtNum(stats.votedCount)}</strong> من <strong class="num">${fmtNum(stats.eligibleCount)}</strong> (<span class="num">${fmtNum(stats.turnoutPct, 1)}%</span>)</span>
+        <span>لم يصوتوا: <strong class="num">${fmtNum(stats.notVotedCount)}</strong></span>
+      </div>
+      <div class="progress-track mt-8"><div class="progress-fill" style="width:${Math.min(100, stats.turnoutPct)}%"></div></div>
+      ${topic.minParticipation ? `<div class="muted mt-8" style="font-size:11.5px">الحد الأدنى للمشاركة: <strong class="num">${fmtNum(topic.minParticipation)}</strong> أعضاء — ${stats.quorumMet ? '<span style="color:var(--success);font-weight:700">تم تحقيق النصاب</span>' : '<span style="color:var(--warning);font-weight:700">لم يكتمل النصاب بعد</span>'}</div>` : ''}
+    </div>
+
+    ${topic.decision ? `
+      <div class="glass-card mt-12" style="border-color:var(--success);background:var(--success-soft)">
+        <div class="flex-between">
+          <strong style="color:var(--success);display:flex;align-items:center;gap:6px">${ICONS.decisions}<span>القرار النهائي المعتمد</span></strong>
+          <span class="muted num">${fmtDate(topic.decision.approvedAt)}</span>
+        </div>
+        <div style="font-size:17px;font-weight:900;margin:8px 0 4px">${esc(topic.decision.winnerText)}</div>
+        ${topic.decision.note ? `<div style="font-size:13px;color:var(--ink-2)">${esc(topic.decision.note)}</div>` : ''}
+        <div class="flex-row mt-12">
+          <button class="btn btn-glass btn-xs" id="btn-print-decision">${ICONS.print}<span>طباعة التقرير</span></button>
+          ${topic.isMeeting ? `<button class="btn btn-glass btn-xs" id="btn-export-ics">${ICONS.calendar}<span>إضافة للتقويم (.ics)</span></button>` : ''}
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="glass-card mt-12">
+      <div class="flex-between">
+        <div>
+          <h3 class="section-title">التصويت — ${esc(VOTE_MODES[topic.voteMode]?.label || '')}</h3>
+          <div class="section-sub">${esc(VOTE_MODES[topic.voteMode]?.desc || '')}</div>
+        </div>
+        ${topic.allowAddOption !== 'no' && (topic.status === 'voting' || topic.status === 'open') ? `<button class="btn btn-glass btn-xs" id="btn-propose-opt">${ICONS.plus}<span>اقتراح خيار</span></button>` : ''}
+      </div>
+
+      ${stats.isTie && stats.totalVotes > 0 ? `
+        <div class="mt-12" style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--warning-soft);color:var(--warning);font-size:12.5px;font-weight:700">
+          يوجد تعادل حالياً بين: ${stats.leaders.map(l => `«${esc(l.text)}»`).join(' و ')} — قاعدة الحسم: ${esc(TIE_RULES[topic.tieRule])}
+        </div>
+      ` : ''}
+
+      <div id="vote-options-wrap" class="mt-12"></div>
+
+      ${votePerm.ok ? `
+        <div class="flex-between mt-12">
+          <span class="muted" style="font-size:12px">${votePerm.isEdit ? 'يمكنك تعديل تصويتك حتى انتهاء الموعد' : 'يُسجَّل صوتك ذرياً ومباشرة في خادم Firebase'}</span>
+          <button class="btn btn-accent" id="btn-submit-vote">${ICONS.check}<span>${votePerm.isEdit ? 'تحديث التصويت' : 'إرسال التصويت'}</span></button>
+        </div>
+      ` : `<div class="muted mt-12" style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--glass-hairline)">${esc(votePerm.reason)}</div>`}
+
+      ${!canSeeResults ? `<div class="muted mt-8" style="font-size:12px">النتائج مخفية أثناء التصويت وستظهر فور انتهاء الموعد المحدد.</div>` : ''}
+    </div>
+
+    ${topic.isMeeting ? `<div class="glass-card mt-12" id="meeting-avail-box"></div>` : ''}
+
+    ${isOwner && pendingOptions.length ? `
+      <div class="glass-card mt-12" style="border-color:var(--warning)">
+        <h3 class="section-title">خيارات مقترحة بانتظار موافقتك (<span class="num">${fmtNum(pendingOptions.length)}</span>)</h3>
+        <div id="pending-opts-list" class="mt-8"></div>
+      </div>
+    ` : ''}
+
+    ${isOwner ? `
+      <div class="glass-card mt-12">
+        <h3 class="section-title">إدارة الموضوع (صلاحيات المالك)</h3>
+        <div class="flex-row mt-12">
+          ${topic.status !== 'decided' ? `<button class="btn btn-success btn-sm" id="own-approve">${ICONS.decisions}<span>اعتماد القرار النهائي</span></button>` : ''}
+          ${stats.isTie && topic.status !== 'decided' ? `<button class="btn btn-accent btn-sm" id="own-revote">${ICONS.spark}<span>جولة إعادة للمتعادلين</span></button>` : ''}
+          ${topic.status === 'voting' ? `<button class="btn btn-glass btn-sm" id="own-close">إغلاق التصويت الآن</button>` : ''}
+          ${topic.status === 'ended' ? `<button class="btn btn-glass btn-sm" id="own-reopen">تمديد 24 ساعة</button>` : ''}
+          <button class="btn btn-glass btn-sm" id="own-toggle-chat">${topic.discussionOpen ? 'إغلاق النقاش' : 'فتح النقاش'}</button>
+          <button class="btn btn-danger btn-sm" id="own-delete">${ICONS.trash}<span>نقل للمحذوفات</span></button>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="ai-card mt-12">
+      <div class="flex-between">
+        <div class="flex-row">
+          <span style="color:var(--accent)">${ICONS.spark}</span>
+          <div>
+            <strong style="font-size:14px">مساعد التنسيق الذكي</strong>
+            <div class="muted" style="font-size:11.5px">تحليل وتلخيص فقط — لا يصوّت ولا يغيّر النتائج</div>
+          </div>
+        </div>
+        <button class="btn btn-glass btn-xs" id="btn-ai-analyze">تحليل الموضوع والنقاش</button>
+      </div>
+      <div id="ai-output-box" class="mt-8" style="display:none;white-space:pre-line;font-size:13px;line-height:1.65;background:var(--glass-card-strong);padding:12px;border-radius:var(--radius-sm)"></div>
+    </div>
+
+    <div class="discussion-panel">
+      <div class="flex-between" style="margin-bottom:10px">
+        <h3 class="section-title" style="display:flex;align-items:center;gap:6px">${ICONS.chat}<span>مساحة النقاش والتعليقات (<span class="num">${fmtNum(topic.comments.length)}</span>)</span></h3>
+        <span class="muted" style="font-size:11.5px">منفصلة عن التصويت الرسمي</span>
+      </div>
+      ${topic.discussionOpen ? `
+        <div class="flex-row" style="margin-bottom:12px">
+          <input class="input" id="comment-input" placeholder="اكتب رأيك أو أشر لعضو باستخدام @..." style="flex:1">
+          <button class="btn btn-primary btn-sm" id="btn-send-comment">إرسال</button>
+        </div>
+      ` : `<div class="glass-card muted" style="margin-bottom:10px">النقاش مغلق حالياً من قبل منشئ الموضوع.</div>`}
+      <div id="comments-list"></div>
+    </div>
+  `;
+
+  function drawVoteOptions() {
+    const wrap = el.querySelector('#vote-options-wrap');
+    const list = topic.voteMode === 'ranked'
+      ? selectedChoices.map(id => stats.breakdown.find(b => b.id === id)).filter(Boolean)
+          .concat(stats.breakdown.filter(b => !selectedChoices.includes(b.id)))
+      : stats.breakdown;
+
+    wrap.innerHTML = list.map((opt, idx) => {
+      const isSel = selectedChoices.includes(opt.id);
+      const isWinner = topic.decision && (topic.decision.winnerIds || []).includes(opt.id);
+      const showVoters = canSeeResults && !topic.secret && opt.voters.length > 0;
+      return `
+        <div class="vote-option ${isSel && topic.voteMode !== 'ranked' ? 'selected' : ''} ${isWinner ? 'winner' : ''}" data-opt-id="${opt.id}">
+          ${canSeeResults ? `<div class="vote-bar-bg" style="width:${Math.min(100, opt.pct)}%"></div>` : ''}
+          <div class="vote-inner">
+            <div class="flex-row" style="flex:1;min-width:0">
+              ${topic.voteMode === 'ranked'
+                ? `<span class="pill-badge st-voting num" style="min-width:26px;justify-content:center">${idx + 1}</span>`
+                : `<span class="vote-check ${topic.voteMode === 'multiple' ? 'square' : ''}">${isSel ? ICONS.check : ''}</span>`}
+              <div style="min-width:0">
+                <div style="font-weight:800;font-size:14px">${esc(opt.text)}</div>
+                ${opt.desc ? `<div class="muted" style="font-size:12px">${esc(opt.desc)}</div>` : ''}
+                ${showVoters ? `<div class="muted" style="font-size:11px;margin-top:3px">المصوتون: ${opt.voters.map(id => esc(getUserName(id))).join('، ')}</div>` : ''}
+              </div>
+            </div>
+            <div class="flex-row" style="flex-shrink:0">
+              ${canSeeResults ? `
+                <div style="text-align:left">
+                  <div style="font-weight:900;font-size:14px" class="num">${fmtNum(opt.pct, 1)}%</div>
+                  <div class="muted num" style="font-size:11px">${fmtNum(opt.score)} ${topic.voteMode === 'ranked' ? 'نقطة' : 'صوت'}</div>
+                </div>
+              ` : ''}
+              ${topic.voteMode === 'ranked' && votePerm.ok ? `
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <button class="icon-btn" style="width:28px;height:28px" data-rank-up="${idx}" ${idx === 0 ? 'disabled' : ''}>${ICONS.up}</button>
+                  <button class="icon-btn" style="width:28px;height:28px" data-rank-dn="${idx}" ${idx === list.length - 1 ? 'disabled' : ''}>${ICONS.down}</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (votePerm.ok) {
+      if (topic.voteMode === 'ranked') {
+        wrap.querySelectorAll('[data-rank-up]').forEach(b => b.onclick = (e) => {
+          e.stopPropagation(); const i = Number(b.dataset.rankUp);
+          if (i > 0) { [selectedChoices[i - 1], selectedChoices[i]] = [selectedChoices[i], selectedChoices[i - 1]]; SoundFX.play('tap'); drawVoteOptions(); }
+        });
+        wrap.querySelectorAll('[data-rank-dn]').forEach(b => b.onclick = (e) => {
+          e.stopPropagation(); const i = Number(b.dataset.rankDn);
+          if (i < selectedChoices.length - 1) { [selectedChoices[i + 1], selectedChoices[i]] = [selectedChoices[i], selectedChoices[i + 1]]; SoundFX.play('tap'); drawVoteOptions(); }
+        });
+      } else {
+        wrap.querySelectorAll('.vote-option').forEach(row => row.onclick = () => {
+          const oid = row.dataset.optId; SoundFX.play('tap'); SoundFX.vibrate(10);
+          if (topic.voteMode === 'multiple') {
+            selectedChoices = selectedChoices.includes(oid) ? selectedChoices.filter(x => x !== oid) : [...selectedChoices, oid];
+          } else selectedChoices = [oid];
+          drawVoteOptions();
+        });
+      }
+    }
+  }
+  drawVoteOptions();
+
+  const submitBtn = el.querySelector('#btn-submit-vote');
+  if (submitBtn) {
+    submitBtn.onclick = async () => {
+      if (selectedChoices.length === 0) return showToast('يرجى اختيار خيار واحد على الأقل قبل الإرسال', 'warning');
+      const check = canUserVote(topic, user.id);
+      if (!check.ok) return showToast(check.reason, 'error');
+      submitBtn.disabled = true;
+      try {
+        await FirebaseEngine.castVoteAtomic(topic.id, user.id, selectedChoices, topic.allowChange);
+        logAudit(`تسجيل تصويت في «${topic.title}»`);
+        await sendRealNotif(topic.ownerId, 'vote', 'تصويت جديد', `شارك ${user.name} في التصويت على «${topic.title}»`, topic.id);
+        showToast('تم تأكيد وحفظ صوتك في الخادم بنجاح', 'success');
+      } catch (err) {
+        showToast(err.message || 'فشل إرسال التصويت؛ تحقق من الاتصال', 'error');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    };
+  }
+
+  if (topic.isMeeting) {
+    const mBox = el.querySelector('#meeting-avail-box');
+    const avail = topic.availability || {}, myAvail = avail[user.id] || {};
+    let bestSlot = null, bestScore = -1;
+    topic.options.forEach(o => {
+      let sc = 0;
+      Object.values(avail).forEach(uMap => { if (uMap[o.id] === 'yes') sc += 2; else if (uMap[o.id] === 'maybe') sc += 1; });
+      if (sc > bestScore) { bestScore = sc; bestSlot = o; }
+    });
+    mBox.innerHTML = `
+      <h3 class="section-title">التنسيق الزمني وتوفر الأعضاء</h3>
+      <div class="section-sub">المنطقة الزمنية: ${esc(topic.timezone || 'المحلية')} • المدة: <span class="num">${fmtNum(topic.durationMins || 60)}</span> دقيقة</div>
+      ${bestSlot && bestScore > 0 ? `<div class="mt-8" style="padding:9px 12px;border-radius:var(--radius-sm);background:var(--success-soft);color:var(--success);font-size:12.5px;font-weight:700">الموعد الأنسب حالياً: ${esc(bestSlot.text)}</div>` : ''}
+      <div class="mt-12">
+        ${topic.options.map(o => {
+          const cur = myAvail[o.id] || '';
+          const yesC = Object.values(avail).filter(m => m[o.id] === 'yes').length;
+          const noC = Object.values(avail).filter(m => m[o.id] === 'no').length;
+          return `
+            <div class="switch-row" style="flex-wrap:wrap">
+              <div><div style="font-weight:700;font-size:13.5px">${esc(o.text)}</div><div class="muted" style="font-size:11.5px">متاح: <strong class="num">${fmtNum(yesC)}</strong> • متعارض: <strong class="num">${fmtNum(noC)}</strong></div></div>
+              <div class="avail-btns">
+                <button class="avail-btn yes ${cur === 'yes' ? 'active' : ''}" data-slot="${o.id}" data-val="yes">متاح</button>
+                <button class="avail-btn maybe ${cur === 'maybe' ? 'active' : ''}" data-slot="${o.id}" data-val="maybe">ربما</button>
+                <button class="avail-btn no ${cur === 'no' ? 'active' : ''}" data-slot="${o.id}" data-val="no">متعارض</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    mBox.querySelectorAll('[data-slot]').forEach(b => b.onclick = async () => {
+      if (!topic.availability) topic.availability = {};
+      if (!topic.availability[user.id]) topic.availability[user.id] = {};
+      topic.availability[user.id][b.dataset.slot] = b.dataset.val;
+      try { await FirebaseEngine.writeTopic(topic); showToast('تم حفظ توفرك الزمني', 'success'); }
+      catch (err) { showToast(err.message, 'error'); }
+    });
+  }
+
+  el.querySelector('#btn-share-topic').onclick = () => {
+    const urlBase = window.location.href.split('?')[0].split('#')[0];
+    const inviteLink = urlBase.startsWith('http') ? `${urlBase}?invite=${topic.code}` : '';
+    const shareTxt = `دعوة للمشاركة في «${topic.title}» عبر منصة اتّفق\nرمز الانضمام: ${topic.code}${inviteLink ? `\nالرابط المباشر: ${inviteLink}` : ''}`;
+    copyText(shareTxt).then(() => showToast(`تم نسخ رابط ورمز الدعوة (${topic.code})`, 'success'));
+  };
+
+  const prBtn = el.querySelector('#btn-print-decision');
+  if (prBtn) prBtn.onclick = () => window.print();
+  const icsBtn = el.querySelector('#btn-export-ics');
+  if (icsBtn) icsBtn.onclick = () => {
+    const winOpt = topic.options.find(o => (topic.decision.winnerIds || []).includes(o.id)) || topic.options[0];
+    downloadFile(`ettafeq-${topic.code}.ics`, buildICS(topic.title, topic.desc, winOpt?.slotIso || new Date().toISOString(), topic.durationMins || 60), 'text/calendar;charset=utf-8');
+    showToast('تم تصدير ملف التقويم (.ics)', 'success');
+  };
+
+  const propBtn = el.querySelector('#btn-propose-opt');
+  if (propBtn) {
+    propBtn.onclick = () => openModal({
+      title: 'اقتراح خيار جديد',
+      bodyHtml: `<div class="field"><label>نص الخيار <span class="req">*</span></label><input class="input" id="po-text"></div><div class="field"><label>وصف مختصر</label><input class="input" id="po-desc"></div>`,
+      footHtml: `<button class="btn btn-glass btn-sm" data-close-modal>إلغاء</button><button class="btn btn-accent btn-sm" id="po-save">إضافة</button>`,
+      onMount(m, close) {
+        m.querySelector('#po-save').onclick = async () => {
+          const txt = m.querySelector('#po-text').value.trim(), desc = m.querySelector('#po-desc').value.trim();
+          if (!txt) return showToast('يرجى كتابة نص الخيار', 'warning');
+          if (topic.options.some(o => normalizeArabic(o.text) === normalizeArabic(txt))) return showToast('هذا الخيار موجود مسبقاً', 'error');
+          const autoApprove = topic.allowAddOption === 'yes' || isOwner;
+          topic.options.push({ id: uid('opt'), text: txt, desc, addedBy: user.id, approved: autoApprove });
+          try { await FirebaseEngine.writeTopic(topic); close(); showToast(autoApprove ? 'تمت إضافة الخيار' : 'أُرسل الخيار لموافقة المنشئ', 'success'); }
+          catch (err) { showToast(err.message, 'error'); }
+        };
+      }
+    });
+  }
+
+  const pendWrap = el.querySelector('#pending-opts-list');
+  if (pendWrap) {
+    pendWrap.innerHTML = pendingOptions.map(po => `
+      <div class="switch-row">
+        <div><div style="font-weight:700">${esc(po.text)}</div><div class="muted" style="font-size:11.5px">مقترح من: ${esc(getUserName(po.addedBy))}</div></div>
+        <div class="flex-row"><button class="btn btn-success btn-xs" data-app-opt="${po.id}">موافقة</button><button class="btn btn-danger btn-xs" data-rej-opt="${po.id}">رفض</button></div>
+      </div>
+    `).join('');
+    pendWrap.querySelectorAll('[data-app-opt]').forEach(b => b.onclick = async () => {
+      const o = topic.options.find(x => x.id === b.dataset.appOpt);
+      if (o) { o.approved = true; await FirebaseEngine.writeTopic(topic); showToast('تم قبول الخيار', 'success'); }
+    });
+    pendWrap.querySelectorAll('[data-rej-opt]').forEach(b => b.onclick = async () => {
+      topic.options = topic.options.filter(x => x.id !== b.dataset.rejOpt);
+      await FirebaseEngine.writeTopic(topic); showToast('تم رفض الخيار', 'info');
+    });
+  }
+
+  if (isOwner) {
+    const appBtn = el.querySelector('#own-approve');
+    if (appBtn) appBtn.onclick = () => openApproveDecisionModal(topic, stats);
+
+    const revBtn = el.querySelector('#own-revote');
+    if (revBtn) revBtn.onclick = async () => {
+      const ok = await confirmDialog({ title: 'إطلاق جولة إعادة للمتعادلين', message: 'سيتم الإبقاء على الخيارات المتعادلة فقط وإعادة فتح التصويت لمدة 24 ساعة.' });
+      if (!ok) return;
+      const tiedIds = stats.leaders.map(l => l.id);
+      topic.options = topic.options.filter(o => tiedIds.includes(o.id));
+      topic.votes = {}; topic.status = 'voting'; topic.deadline = new Date(Date.now() + 24 * 3600000).toISOString();
+      await FirebaseEngine.writeTopic(topic);
+      logAudit(`إطلاق جولة إعادة تعادل في «${topic.title}»`);
+      showToast('تم بدء جولة الإعادة بنجاح', 'success');
+    };
+
+    const clsBtn = el.querySelector('#own-close');
+    if (clsBtn) clsBtn.onclick = async () => { topic.status = 'ended'; await FirebaseEngine.writeTopic(topic); showToast('تم إغلاق التصويت', 'info'); };
+    const reBtn = el.querySelector('#own-reopen');
+    if (reBtn) reBtn.onclick = async () => { topic.status = 'voting'; topic.deadline = new Date(Date.now() + 24 * 3600000).toISOString(); await FirebaseEngine.writeTopic(topic); showToast('تم تمديد التصويت 24 ساعة', 'success'); };
+    el.querySelector('#own-toggle-chat').onclick = async () => { topic.discussionOpen = !topic.discussionOpen; await FirebaseEngine.writeTopic(topic); showToast(topic.discussionOpen ? 'تم فتح النقاش' : 'تم إغلاق النقاش', 'info'); };
+    el.querySelector('#own-delete').onclick = async () => {
+      const ok = await confirmDialog({ title: 'نقل الموضوع إلى سلة المحذوفات', message: 'سيُزال الموضوع من الخادم ويُحتفظ بنسخة في سلة المحذوفات لمدة 90 يوماً.', confirmLabel: 'نقل للمحذوفات', danger: true });
+      if (!ok) return;
+      AppState.trash.unshift({ kind: 'topic', item: topic, deletedAt: new Date().toISOString() });
+      await saveLocalSettings();
+      await FirebaseEngine.deleteTopic(topic.id);
+      logAudit(`نقل الموضوع «${topic.title}» إلى سلة المحذوفات`);
+      showToast('تم نقل الموضوع إلى سلة المحذوفات', 'info');
+      popView();
+    };
+  }
+
+  el.querySelector('#btn-ai-analyze').onclick = async (e) => {
+    const btn = e.currentTarget, out = el.querySelector('#ai-output-box');
+    btn.disabled = true; btn.textContent = 'جاري التحليل...';
+    const ctx = JSON.stringify({
+      title: topic.title, desc: topic.desc, voteMode: topic.voteMode,
+      options: stats.breakdown.map(b => ({ text: b.text, score: b.score, pct: Number(b.pct.toFixed(1)) })),
+      turnoutPct: Number(stats.turnoutPct.toFixed(1)),
+      comments: topic.comments.map(c => `${getUserName(c.authorId)}: ${c.text}`)
+    });
+    let res = await AIEngine.callGemini('لخّص حالة التصويت والنقاش واستخرج نقاط الاتفاق والاختلاف دون التصويت.', ctx);
+    if (!res) res = AIEngine.localAnalyzeTopic(topic);
+    out.style.display = 'block';
+    out.innerHTML = `<div class="muted" style="font-size:11px;margin-bottom:6px;font-weight:700">محتوى مولّد آلياً — ${esc(res.source)}</div><div>${esc(res.text)}</div>`;
+    btn.disabled = false; btn.textContent = 'تحديث التحليل';
+  };
+
+  function drawComments() {
+    const cList = el.querySelector('#comments-list');
+    const sorted = [...(topic.comments || [])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || new Date(a.at) - new Date(b.at));
+    if (!sorted.length) { cList.innerHTML = `<div class="glass-card muted" style="text-align:center">لا توجد تعليقات بعد.</div>`; return; }
+    cList.innerHTML = sorted.map(c => {
+      const liked = (c.likes || []).includes(user.id);
+      return `
+        <div class="comment-item ${c.pinned ? 'pinned' : ''}">
+          <div class="flex-between">
+            <div class="flex-row">
+              ${renderAvatar(getUser(c.authorId), 'sm')}
+              <div>
+                <strong style="font-size:13px">${esc(getUserName(c.authorId))}</strong>
+                ${c.pinned ? `<span class="pill-badge st-voting" style="margin-right:4px">مثبت</span>` : ''}
+                <div class="muted num" style="font-size:11px">${fmtDate(c.at)}</div>
+              </div>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-glass btn-xs" data-like-c="${c.id}" style="${liked ? 'color:var(--danger);border-color:var(--danger)' : ''}">${ICONS.heart}<span class="num">${fmtNum((c.likes || []).length)}</span></button>
+              ${topic.discussionOpen ? `<button class="btn btn-glass btn-xs" data-reply-c="${c.id}">رد</button>` : ''}
+              ${isOwner ? `<button class="icon-btn" style="width:28px;height:28px" data-pin-c="${c.id}" title="تثبيت">${ICONS.pin}</button>` : ''}
+              ${c.authorId === user.id || isOwner ? `<button class="icon-btn" style="width:28px;height:28px;color:var(--danger)" data-del-c="${c.id}" title="حذف">${ICONS.trash}</button>` : `<button class="icon-btn" style="width:28px;height:28px" data-rep-c="${c.id}" title="إبلاغ">${ICONS.flag}</button>`}
+            </div>
+          </div>
+          <div style="margin-top:8px;font-size:13.5px;line-height:1.6">${esc(c.text)}</div>
+          ${(c.replies || []).map(r => `
+            <div class="comment-reply">
+              <div class="flex-between"><strong style="font-size:12px">${esc(getUserName(r.authorId))}</strong><span class="muted num" style="font-size:10.5px">${fmtDate(r.at)}</span></div>
+              <div style="font-size:13px;margin-top:4px">${esc(r.text)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }).join('');
+
+    cList.querySelectorAll('[data-like-c]').forEach(b => b.onclick = async () => {
+      const c = topic.comments.find(x => x.id === b.dataset.likeC);
+      if (!c) return;
+      c.likes = c.likes || [];
+      c.likes = c.likes.includes(user.id) ? c.likes.filter(x => x !== user.id) : [...c.likes, user.id];
+      await FirebaseEngine.writeTopic(topic);
+    });
+    cList.querySelectorAll('[data-pin-c]').forEach(b => b.onclick = async () => {
+      const c = topic.comments.find(x => x.id === b.dataset.pinC);
+      if (c) { c.pinned = !c.pinned; await FirebaseEngine.writeTopic(topic); }
+    });
+    cList.querySelectorAll('[data-del-c]').forEach(b => b.onclick = async () => {
+      if (!(await confirmDialog({ title: 'حذف التعليق', message: 'هل تريد حذف هذا التعليق؟', danger: true }))) return;
+      topic.comments = topic.comments.filter(x => x.id !== b.dataset.delC);
+      await FirebaseEngine.writeTopic(topic);
+    });
+    cList.querySelectorAll('[data-rep-c]').forEach(b => b.onclick = async () => {
+      await FirebaseEngine.writeReport({ id: uid('rep'), targetType: 'comment', targetId: b.dataset.repC, topicId: topic.id, by: user.id, status: 'open', at: new Date().toISOString() });
+      showToast('تم إرسال البلاغ للمراجعة', 'info');
+    });
+    cList.querySelectorAll('[data-reply-c]').forEach(b => b.onclick = () => {
+      const c = topic.comments.find(x => x.id === b.dataset.replyC);
+      if (!c) return;
+      openModal({
+        title: `الرد على ${getUserName(c.authorId)}`,
+        bodyHtml: `<div class="field"><textarea class="textarea" id="reply-txt" placeholder="اكتب ردك..."></textarea></div>`,
+        footHtml: `<button class="btn btn-glass btn-sm" data-close-modal>إلغاء</button><button class="btn btn-primary btn-sm" id="reply-go">إرسال الرد</button>`,
+        onMount(m, close) {
+          m.querySelector('#reply-go').onclick = async () => {
+            const val = m.querySelector('#reply-txt').value.trim();
+            if (!val) return showToast('اكتب نص الرد أولاً', 'warning');
+            c.replies = c.replies || [];
+            c.replies.push({ id: uid('rep'), authorId: user.id, text: val, at: new Date().toISOString() });
+            await FirebaseEngine.writeTopic(topic);
+            close(); showToast('تمت إضافة الرد', 'success');
+          };
+        }
+      });
+    });
+  }
+  drawComments();
+
+  const sendCommentBtn = el.querySelector('#btn-send-comment');
+  if (sendCommentBtn) {
+    sendCommentBtn.onclick = async () => {
+      const inp = el.querySelector('#comment-input'), txt = inp.value.trim();
+      if (!txt) return showToast('اكتب تعليقاً قبل الإرسال', 'warning');
+      topic.comments = topic.comments || [];
+      topic.comments.push({ id: uid('cmt'), authorId: user.id, text: txt, at: new Date().toISOString(), pinned: false, likes: [], replies: [] });
+      inp.value = '';
+      await FirebaseEngine.writeTopic(topic);
+      await sendRealNotif(topic.ownerId, 'comment', 'تعليق جديد', `علّق ${user.name} في «${topic.title}»`, topic.id);
+      showToast('تم نشر تعليقك', 'success');
+    };
+  }
+}
+
+function openApproveDecisionModal(topic, stats) {
+  const defaultOpt = stats.leaders[0]?.id || topic.options[0]?.id || '';
+  openModal({
+    title: 'اعتماد القرار النهائي',
+    bodyHtml: `
+      <div class="field"><label>الخيار المعتمد <span class="req">*</span></label>
+        <select class="select" id="dec-opt">${stats.breakdown.map(o => `<option value="${o.id}" ${o.id === defaultOpt ? 'selected' : ''}>${esc(o.text)} (${fmtNum(o.score)} — ${fmtNum(o.pct, 1)}%)</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>ملاحظة توضيحية للقرار</label><textarea class="textarea" id="dec-note" placeholder="تفاصيل اعتماد القرار..."></textarea></div>
+    `,
+    footHtml: `<button class="btn btn-glass btn-sm" data-close-modal>إلغاء</button><button class="btn btn-success btn-sm" id="dec-confirm">اعتماد وحفظ في السجل</button>`,
+    onMount(m, close) {
+      m.querySelector('#dec-confirm').onclick = async () => {
+        const oid = m.querySelector('#dec-opt').value;
+        const opt = topic.options.find(x => x.id === oid);
+        topic.status = 'decided';
+        topic.decision = { winnerIds: [oid], winnerText: opt ? opt.text : '', note: m.querySelector('#dec-note').value.trim(), approvedBy: AppState.currentUserId, approvedAt: new Date().toISOString() };
+        await FirebaseEngine.writeTopic(topic);
+        for (const pid of (topic.participants || [])) {
+          await sendRealNotif(pid, 'decision', 'اعتماد قرار نهائي', `تم اعتماد «${topic.decision.winnerText}» في «${topic.title}»`, topic.id);
+        }
+        logAudit(`اعتماد القرار النهائي في «${topic.title}»`);
+        close(); showToast('تم اعتماد القرار وحفظه في الخادم', 'success');
+      };
+    }
+  });
+}
+
+/* ==========================================================================
+   16. VIEW: 5-STEP CREATE TOPIC WIZARD (Section 5)
+   ========================================================================== */
+function startCreateWizard(presetGroupId = '') {
+  const user = getCurrentUser();
+  const defDeadline = new Date(Date.now() + 48 * 3600000);
+  const localIso = new Date(defDeadline.getTime() - defDeadline.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  Nav.wizard = {
+    step: 1, title: '', desc: '', category: CATEGORIES[0], groupId: presetGroupId, isMeeting: false, durationMins: 60,
+    options: [{ id: uid('o'), text: '', desc: '' }, { id: uid('o'), text: '', desc: '' }],
+    participants: [user.id],
+    voteMode: 'single', secret: false, allowChange: true, allowAddOption: 'no',
+    showLiveResults: true, deadline: localIso, minParticipation: 1, tieRule: 'announce', discussionOpen: true
+  };
+  pushView('create_topic');
+}
+
+function renderCreateWizard(el) {
+  const w = Nav.wizard;
+  if (!w) return startCreateWizard();
+  const myGroups = AppState.groups.filter(g => g.members.some(m => m.userId === AppState.currentUserId));
+  const stepNames = ['البيانات', 'الخيارات', 'المشاركون', 'الإعدادات', 'المراجعة'];
+
+  el.innerHTML = `
+    <div class="glass-card">
+      <div class="stepper">
+        ${stepNames.map((n, i) => `<div class="step-dot ${i + 1 < w.step ? 'done' : i + 1 === w.step ? 'active' : ''}"><div class="step-bar"></div><span>${i + 1}. ${n}</span></div>`).join('')}
+      </div>
+      <div id="wiz-body"></div>
+      <div class="modal-foot" style="justify-content:space-between">
+        <button class="btn btn-glass btn-sm" id="wiz-prev" ${w.step === 1 ? 'disabled' : ''}>السابق</button>
+        <div class="flex-row">
+          ${w.step === 5 ? `<button class="btn btn-glass btn-sm" id="wiz-draft">حفظ كمسودة</button>` : ''}
+          <button class="btn btn-accent btn-sm" id="wiz-next">${w.step === 5 ? 'نشر الموضوع الآن' : 'التالي'}</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const body = el.querySelector('#wiz-body');
+  if (w.step === 1) {
+    body.innerHTML = `
+      <div class="field"><label>عنوان الموضوع <span class="req">*</span></label><input class="input" id="w-title" placeholder="مثال: أين سنقضي يوم الجمعة؟" value="${esc(w.title)}"></div>
+      <div class="field"><label>وصف الموضوع (اختياري)</label><textarea class="textarea" id="w-desc" placeholder="اشرح الهدف من الموضوع...">${esc(w.desc)}</textarea></div>
+      <div class="cards-grid cols-2">
+        <div class="field"><label>التصنيف</label><select class="select" id="w-cat">${CATEGORIES.map(c => `<option value="${esc(c)}" ${w.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+        <div class="field"><label>المجموعة المرتبطة</label><select class="select" id="w-grp"><option value="">بدون مجموعة</option>${myGroups.map(g => `<option value="${g.id}" ${w.groupId === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></div>
+      </div>
+      <div class="switch-row">
+        <div><strong style="font-size:13.5px">موضوع تنسيق موعد اجتماع</strong><div class="muted" style="font-size:11.5px">يفعّل جدول توفر الأعضاء وتصدير التقويم</div></div>
+        <div class="toggle ${w.isMeeting ? 'on' : ''}" id="w-meeting-tgl"></div>
+      </div>
+    `;
+    body.querySelector('#w-title').oninput = e => w.title = e.target.value;
+    body.querySelector('#w-desc').oninput = e => w.desc = e.target.value;
+    body.querySelector('#w-cat').onchange = e => w.category = e.target.value;
+    body.querySelector('#w-grp').onchange = e => {
+      w.groupId = e.target.value;
+      const grp = getGroup(w.groupId);
+      if (grp) w.participants = [...new Set([AppState.currentUserId, ...grp.members.map(m => m.userId)])];
+    };
+    body.querySelector('#w-meeting-tgl').onclick = () => { w.isMeeting = !w.isMeeting; renderCurrentView(); };
+  }
+  else if (w.step === 2) {
+    body.innerHTML = `
+      <div class="flex-between" style="margin-bottom:10px">
+        <strong style="font-size:14px">خيارات التصويت (خياران على الأقل)</strong>
+        <button class="btn btn-glass btn-xs" id="w-ai-opts">${ICONS.spark}<span>استخراج من الوصف</span></button>
+      </div>
+      <div id="w-opts-list"></div>
+      <button class="btn btn-glass btn-sm mt-8" id="w-add-opt">${ICONS.plus}<span>إضافة خيار جديد</span></button>
+    `;
+    const listWrap = body.querySelector('#w-opts-list');
+    function drawOpts() {
+      listWrap.innerHTML = w.options.map((o, idx) => `
+        <div class="glass-card" style="padding:12px;margin-bottom:8px">
+          <div class="flex-between" style="margin-bottom:6px">
+            <span class="muted" style="font-weight:700">الخيار <span class="num">${idx + 1}</span></span>
+            <div class="flex-row">
+              <button class="icon-btn" style="width:28px;height:28px" data-ou="${idx}" ${idx === 0 ? 'disabled' : ''}>${ICONS.up}</button>
+              <button class="icon-btn" style="width:28px;height:28px" data-od="${idx}" ${idx === w.options.length - 1 ? 'disabled' : ''}>${ICONS.down}</button>
+              <button class="icon-btn" style="width:28px;height:28px;color:var(--danger)" data-ox="${idx}" ${w.options.length <= 2 ? 'disabled' : ''}>${ICONS.trash}</button>
+            </div>
+          </div>
+          <input class="input" data-ot="${idx}" placeholder="${w.isMeeting ? 'مثال: السبت الساعة 4 مساءً' : 'نص الخيار'}" value="${esc(o.text)}" style="margin-bottom:6px">
+          <input class="input" data-odesc="${idx}" placeholder="وصف مختصر (اختياري)" value="${esc(o.desc || '')}" style="font-size:12.5px">
+        </div>
+      `).join('');
+      listWrap.querySelectorAll('[data-ot]').forEach(i => i.oninput = e => w.options[Number(i.dataset.ot)].text = e.target.value);
+      listWrap.querySelectorAll('[data-odesc]').forEach(i => i.oninput = e => w.options[Number(i.dataset.odesc)].desc = e.target.value);
+      listWrap.querySelectorAll('[data-ou]').forEach(b => b.onclick = () => { const i = Number(b.dataset.ou); [w.options[i - 1], w.options[i]] = [w.options[i], w.options[i - 1]]; drawOpts(); });
+      listWrap.querySelectorAll('[data-od]').forEach(b => b.onclick = () => { const i = Number(b.dataset.od); [w.options[i + 1], w.options[i]] = [w.options[i], w.options[i + 1]]; drawOpts(); });
+      listWrap.querySelectorAll('[data-ox]').forEach(b => b.onclick = () => { w.options.splice(Number(b.dataset.ox), 1); drawOpts(); });
+    }
+    drawOpts();
+    body.querySelector('#w-add-opt').onclick = () => { w.options.push({ id: uid('o'), text: '', desc: '' }); drawOpts(); };
+    body.querySelector('#w-ai-opts').onclick = () => {
+      const extracted = AIEngine.localSuggestOptions(w.desc || w.title);
+      if (extracted.length < 2) return showToast('اكتب خيارات مفصولة بفاصلة في الوصف لاستخراجها', 'info');
+      w.options = extracted.map(t => ({ id: uid('o'), text: t, desc: '' }));
+      drawOpts(); showToast(`تم استخراج ${fmtNum(extracted.length)} خيارات`, 'success');
+    };
+  }
+  else if (w.step === 3) {
+    body.innerHTML = `
+      <strong style="font-size:14px">الأعضاء المسجلون بحسابات Google (<span class="num">${fmtNum(AppState.users.length)}</span>)</strong>
+      <div class="muted mt-8" style="font-size:12px">يمكن لأي شخص آخر الانضمام لاحقاً عبر رابط ورمز الدعوة بعد النشر.</div>
+      <div class="mt-12">
+        ${AppState.users.map(u => {
+          const checked = w.participants.includes(u.id), isMe = u.id === AppState.currentUserId;
+          return `
+            <div class="switch-row">
+              <div class="flex-row">${renderAvatar(u, 'sm')}<div><strong style="font-size:13.5px">${esc(u.name)}</strong><div class="muted" style="font-size:11.5px">@${esc(u.username)} ${isMe ? '(المنشئ)' : ''}</div></div></div>
+              <div class="toggle ${checked ? 'on' : ''}" data-part="${u.id}"></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    body.querySelectorAll('[data-part]').forEach(t => t.onclick = () => {
+      const pid = t.dataset.part;
+      if (pid === AppState.currentUserId) return;
+      w.participants = w.participants.includes(pid) ? w.participants.filter(x => x !== pid) : [...w.participants, pid];
+      renderCurrentView();
+    });
+  }
+  else if (w.step === 4) {
+    body.innerHTML = `
+      <div class="cards-grid cols-2">
+        <div class="field"><label>نوع التصويت</label><select class="select" id="w-vmode">${Object.entries(VOTE_MODES).map(([k, v]) => `<option value="${k}" ${w.voteMode === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
+        <div class="field"><label>قاعدة حسم التعادل</label><select class="select" id="w-tie">${Object.entries(TIE_RULES).map(([k, v]) => `<option value="${k}" ${w.tieRule === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div class="field"><label>السماح بإضافة خيارات</label><select class="select" id="w-addo"><option value="no" ${w.allowAddOption === 'no' ? 'selected' : ''}>غير مسموح</option><option value="approval" ${w.allowAddOption === 'approval' ? 'selected' : ''}>بموافقة المنشئ</option><option value="yes" ${w.allowAddOption === 'yes' ? 'selected' : ''}>مسموح مباشرة</option></select></div>
+        <div class="field"><label>الحد الأدنى للمشاركة</label><input type="number" min="1" max="500" class="input" id="w-minp" value="${w.minParticipation}"></div>
+      </div>
+      <div class="field"><label>موعد انتهاء التصويت</label><input type="datetime-local" class="input" id="w-dead" value="${esc(w.deadline)}"></div>
+      <div class="switch-row"><div><strong>تصويت سري</strong><div class="muted" style="font-size:11.5px">إخفاء هوية المصوتين عن الجميع</div></div><div class="toggle ${w.secret ? 'on' : ''}" id="t-sec"></div></div>
+      <div class="switch-row"><div><strong>السماح بتغيير التصويت</strong></div><div class="toggle ${w.allowChange ? 'on' : ''}" id="t-chg"></div></div>
+      <div class="switch-row"><div><strong>إظهار النتائج أثناء التصويت</strong></div><div class="toggle ${w.showLiveResults ? 'on' : ''}" id="t-live"></div></div>
+      <div class="switch-row"><div><strong>تفعيل مساحة النقاش</strong></div><div class="toggle ${w.discussionOpen ? 'on' : ''}" id="t-chat"></div></div>
+    `;
+    body.querySelector('#w-vmode').onchange = e => {
+      w.voteMode = e.target.value;
+      if (w.voteMode === 'yesno') w.options = [{ id: uid('o'), text: 'نعم', desc: '' }, { id: uid('o'), text: 'لا', desc: '' }];
+      if (w.voteMode === 'tristate') w.options = [{ id: uid('o'), text: 'نعم', desc: '' }, { id: uid('o'), text: 'لا', desc: '' }, { id: uid('o'), text: 'محايد', desc: '' }];
+    };
+    body.querySelector('#w-tie').onchange = e => w.tieRule = e.target.value;
+    body.querySelector('#w-addo').onchange = e => w.allowAddOption = e.target.value;
+    body.querySelector('#w-minp').oninput = e => w.minParticipation = Math.max(1, Number(e.target.value) || 1);
+    body.querySelector('#w-dead').onchange = e => w.deadline = e.target.value;
+    body.querySelector('#t-sec').onclick = () => { w.secret = !w.secret; renderCurrentView(); };
+    body.querySelector('#t-chg').onclick = () => { w.allowChange = !w.allowChange; renderCurrentView(); };
+    body.querySelector('#t-live').onclick = () => { w.showLiveResults = !w.showLiveResults; renderCurrentView(); };
+    body.querySelector('#t-chat').onclick = () => { w.discussionOpen = !w.discussionOpen; renderCurrentView(); };
+  }
+  else if (w.step === 5) {
+    const validOpts = w.options.filter(o => o.text.trim());
+    body.innerHTML = `
+      <h3 class="section-title" style="margin-bottom:10px">مراجعة ملخص الموضوع قبل النشر</h3>
+      <div class="switch-row"><span class="muted">العنوان</span><strong>${esc(w.title)}</strong></div>
+      <div class="switch-row"><span class="muted">التصنيف</span><strong>${esc(w.category)}</strong></div>
+      <div class="switch-row"><span class="muted">نوع التصويت</span><strong>${esc(VOTE_MODES[w.voteMode].label)} (${w.secret ? 'سري' : 'ظاهر'})</strong></div>
+      <div class="switch-row"><span class="muted">عدد الخيارات</span><strong class="num">${fmtNum(validOpts.length)}</strong></div>
+      <div class="switch-row"><span class="muted">المشاركون</span><strong class="num">${fmtNum(w.participants.length)} أعضاء</strong></div>
+      <div class="switch-row"><span class="muted">الموعد النهائي</span><strong class="num">${fmtDate(w.deadline)}</strong></div>
+      <div class="switch-row"><span class="muted">حسم التعادل</span><strong>${esc(TIE_RULES[w.tieRule])}</strong></div>
+    `;
+  }
+
+  el.querySelector('#wiz-prev').onclick = () => { if (w.step > 1) { w.step--; renderCurrentView(); } };
+  const draftBtn = el.querySelector('#wiz-draft');
+  if (draftBtn) draftBtn.onclick = () => publishWizard('draft');
+
+  el.querySelector('#wiz-next').onclick = () => {
+    if (w.step === 1 && !w.title.trim()) return showToast('عنوان الموضوع حقل مطلوب', 'warning');
+    if (w.step === 2) {
+      const filled = w.options.filter(o => o.text.trim());
+      if (filled.length < 2) return showToast('يجب إدخال خيارين على الأقل', 'warning');
+      if (new Set(filled.map(o => normalizeArabic(o.text))).size !== filled.length) return showToast('يوجد خيارات متطابقة؛ يرجى تعديلها', 'warning');
+    }
+    if (w.step < 5) { w.step++; renderCurrentView(); }
+    else publishWizard('voting');
+  };
+}
+
+async function publishWizard(status) {
+  const w = Nav.wizard, user = getCurrentUser();
+  const newTopic = {
+    id: uid('top'), code: inviteCode(),
+    title: w.title.trim(), desc: w.desc.trim(), category: w.category, groupId: w.groupId || null,
+    ownerId: user.id, isMeeting: w.isMeeting, durationMins: w.durationMins,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Aden',
+    status, createdAt: new Date().toISOString(),
+    deadline: w.deadline ? new Date(w.deadline).toISOString() : new Date(Date.now() + 48 * 3600000).toISOString(),
+    voteMode: w.voteMode, secret: w.secret, allowChange: w.allowChange, allowAddOption: w.allowAddOption,
+    showLiveResults: w.showLiveResults, minParticipation: w.minParticipation, tieRule: w.tieRule,
+    discussionOpen: w.discussionOpen,
+    participants: [...new Set([user.id, ...w.participants])],
+    options: w.options.filter(o => o.text.trim()).map(o => ({ id: o.id, text: o.text.trim(), desc: (o.desc || '').trim(), addedBy: user.id, approved: true })),
+    votes: {}, availability: {}, comments: [], decision: null
+  };
+  try {
+    await FirebaseEngine.writeTopic(newTopic);
+    if (status === 'voting') {
+      for (const pid of newTopic.participants.filter(x => x !== user.id)) {
+        await FirebaseEngine.writeInvitation({
+          id: uid('inv'), type: 'topic', targetId: newTopic.id, fromUserId: user.id, toUserId: pid,
+          title: newTopic.title, desc: newTopic.desc || 'دعوة للمشاركة في التصويت', status: 'pending', sentAt: new Date().toISOString()
+        });
+        await sendRealNotif(pid, 'invite', 'دعوة لموضوع جديد', `دعاك ${user.name} للمشاركة في «${newTopic.title}»`, newTopic.id);
+      }
+    }
+    logAudit(`إنشاء موضوع جديد: «${newTopic.title}»`);
+    Nav.wizard = null;
+    Nav.stack.pop();
+    showToast(status === 'draft' ? 'تم حفظ المسودة على الخادم' : 'تم نشر الموضوع وإرسال الدعوات بنجاح', 'success');
+    pushView('topic_detail', { topicId: newTopic.id });
+  } catch (err) {
+    showToast(`فشل الحفظ على الخادم: ${err.message}`, 'error');
+  }
+}
+
+/* ==========================================================================
+   17. VIEW: INVITATIONS (4.3)
+   ========================================================================== */
+function renderInvitations(el) {
+  const user = getCurrentUser();
+  const mine = AppState.invitations.filter(i => i.toUserId === user.id);
+  const pending = mine.filter(i => i.status === 'pending');
+  const history = mine.filter(i => i.status !== 'pending');
+
+  el.innerHTML = `
+    <div class="flex-between">
+      <h2 class="section-title" style="font-size:17px">الدعوات الواردة (<span class="num">${fmtNum(pending.length)}</span>)</h2>
+      <button class="btn btn-accent btn-sm" id="inv-join-code">${ICONS.share}<span>انضمام برمز</span></button>
+    </div>
+    <div class="cards-grid mt-12" id="inv-pending"></div>
+    ${history.length ? `<div class="section-head"><h3 class="section-title">دعوات سابقة</h3></div><div class="cards-grid" id="inv-hist"></div>` : ''}
+  `;
+  el.querySelector('#inv-join-code').onclick = () => openJoinByCodeModal();
+
+  const pWrap = el.querySelector('#inv-pending');
+  if (!pending.length) {
+    pWrap.innerHTML = `<div class="glass-card empty-state"><div class="empty-ico">${ICONS.invites}</div><div>لا توجد دعوات واردة حالياً</div></div>`;
+  } else {
+    pending.forEach(inv => {
+      const card = document.createElement('div');
+      card.className = 'glass-card';
+      card.innerHTML = `
+        <div class="flex-between"><span class="pill-badge st-open">${inv.type === 'topic' ? 'دعوة موضوع' : 'دعوة مجموعة'}</span><span class="muted num">${fmtDate(inv.sentAt)}</span></div>
+        <h4 style="margin:8px 0 4px;font-size:15.5px;font-weight:800">${esc(inv.title)}</h4>
+        <div class="muted" style="margin-bottom:8px">من: <strong style="color:var(--ink)">${esc(getUserName(inv.fromUserId))}</strong> — ${esc(inv.desc)}</div>
+        <div class="flex-row">
+          <button class="btn btn-success btn-sm" data-acc="${inv.id}">${ICONS.check}<span>قبول</span></button>
+          <button class="btn btn-danger btn-sm" data-dec="${inv.id}">${ICONS.x}<span>رفض</span></button>
+          ${inv.type === 'topic' ? `<button class="btn btn-glass btn-sm" data-det="${inv.targetId}">عرض التفاصيل</button>` : ''}
+        </div>
+      `;
+      card.querySelector('[data-acc]').onclick = async () => {
+        inv.status = 'accepted';
+        await FirebaseEngine.writeInvitation(inv);
+        if (inv.type === 'topic') {
+          const t = AppState.topics.find(x => x.id === inv.targetId);
+          if (t && !t.participants.includes(user.id)) { t.participants.push(user.id); await FirebaseEngine.writeTopic(t); }
+        }
+        await sendRealNotif(inv.fromUserId, 'invite', 'تم قبول دعوتك', `قبل ${user.name} دعوتك في «${inv.title}»`, inv.type === 'topic' ? inv.targetId : null);
+        showToast('تم قبول الدعوة', 'success');
+        if (inv.type === 'topic') pushView('topic_detail', { topicId: inv.targetId });
+      };
+      card.querySelector('[data-dec]').onclick = async () => { inv.status = 'declined'; await FirebaseEngine.writeInvitation(inv); showToast('تم رفض الدعوة', 'info'); };
+      const dBtn = card.querySelector('[data-det]');
+      if (dBtn) dBtn.onclick = () => pushView('topic_detail', { topicId: inv.targetId });
+      pWrap.appendChild(card);
+    });
+  }
+
+  const hWrap = el.querySelector('#inv-hist');
+  if (hWrap) {
+    history.forEach(inv => {
+      const c = document.createElement('div');
+      c.className = 'glass-card';
+      c.innerHTML = `<div class="flex-between"><strong>${esc(inv.title)}</strong><span class="pill-badge ${inv.status === 'accepted' ? 'st-decided' : 'st-cancelled'}">${inv.status === 'accepted' ? 'مقبولة' : 'مرفوضة'}</span></div><div class="muted mt-8">من: ${esc(getUserName(inv.fromUserId))} • ${fmtDate(inv.sentAt)}</div>`;
+      hWrap.appendChild(c);
+    });
+  }
+}
+
+function openJoinByCodeModal() {
+  openModal({
+    title: 'الانضمام إلى موضوع برمز الدعوة',
+    bodyHtml: `<div class="field"><label>رمز الموضوع</label><input class="input" id="join-code-inp" placeholder="مثال: ETF-8421" style="text-transform:uppercase;direction:ltr;text-align:center;font-weight:800;letter-spacing:1.5px"></div>`,
+    footHtml: `<button class="btn btn-glass btn-sm" data-close-modal>إلغاء</button><button class="btn btn-accent btn-sm" id="join-code-go">انضمام</button>`,
+    onMount(m, close) {
+      m.querySelector('#join-code-go').onclick = async () => {
+        const code = m.querySelector('#join-code-inp').value.trim().toUpperCase();
+        const topic = AppState.topics.find(t => (t.code || '').toUpperCase() === code);
+        if (!topic) return showToast('لم يتم العثور على موضوع بهذا الرمز', 'error');
+        if (!topic.participants.includes(AppState.currentUserId)) {
+          topic.participants.push(AppState.currentUserId);
+          await FirebaseEngine.writeTopic(topic);
+        }
+        close();
+        showToast(`تم الانضمام إلى «${topic.title}»`, 'success');
+        pushView('topic_detail', { topicId: topic.id });
+      };
+    }
+  });
+}
+
+/* ==========================================================================
+   18. VIEW: GROUPS & GROUP DETAIL (4.4)
+   ========================================================================== */
+function renderGroups(el) {
+  const user = getCurrentUser();
+  const myGroups = AppState.groups.filter(g => g.members.some(m => m.userId === user.id));
+
+  el.innerHTML = `
+    <div class="flex-between">
+      <h2 class="section-title" style="font-size:17px">المجموعات الدائمة (<span class="num">${fmtNum(myGroups.length)}</span>)</h2>
+      <button class="btn btn-accent btn-sm" id="btn-new-group">${ICONS.plus}<span>مجموعة جديدة</span></button>
+    </div>
+    <div class="cards-grid cols-2 mt-12" id="groups-grid"></div>
+  `;
+  el.querySelector('#btn-new-group').onclick = () => openCreateGroupModal();
+
+  const grid = el.querySelector('#groups-grid');
+  if (!myGroups.length) {
+    grid.innerHTML = `<div class="glass-card empty-state" style="grid-column:1/-1"><div class="empty-ico">${ICONS.groups}</div><div>لا توجد مجموعات بعد. أنشئ أول مجموعة لأصدقائك أو فريق عملك.</div></div>`;
+    return;
+  }
+  myGroups.forEach(g => {
+    const linkedCount = AppState.topics.filter(t => t.groupId === g.id).length;
+    const myRole = g.members.find(m => m.userId === user.id)?.role || 'member';
+    const card = document.createElement('div');
+    card.className = 'glass-card clickable';
+    card.innerHTML = `
+      <div class="flex-between">
+        <div class="flex-row"><div class="avatar">${esc(initials(g.name))}</div><div><strong style="font-size:15px">${esc(g.name)}</strong><div class="muted" style="font-size:11.5px">${ROLE_LABELS[myRole]} • ${g.privacy === 'private' ? 'خاصة' : 'عامة'}</div></div></div>
+        ${g.muted ? `<span class="pill-badge st-draft">مكتومة</span>` : ''}
+      </div>
+      <p class="muted mt-8" style="margin-bottom:10px;line-height:1.5">${esc(g.desc)}</p>
+      <div class="flex-between muted" style="font-size:12px"><span><strong class="num" style="color:var(--ink)">${fmtNum(g.members.length)}</strong> أعضاء</span><span><strong class="num" style="color:var(--ink)">${fmtNum(linkedCount)}</strong> مواضيع</span></div>
+    `;
+    card.onclick = () => pushView('group_detail', { groupId: g.id });
+    grid.appendChild(card);
+  });
+}
+
+function renderGroupDetail(el, groupId) {
+  const g = getGroup(groupId);
+  if (!g) return;
+  const linked = AppState.topics.filter(t => t.groupId === g.id);
+  el.innerHTML = `
+    <div class="glass-card">
+      <div class="flex-row"><div class="avatar lg">${esc(initials(g.name))}</div><div><h2 style="margin:0;font-size:18px;font-weight:900">${esc(g.name)}</h2><div class="muted mt-8">${esc(g.desc)}</div></div></div>
+      <div class="flex-row mt-12">
+        <button class="btn btn-accent btn-sm" id="gd-new-topic">${ICONS.plus}<span>موضوع للمجموعة</span></button>
+        <button class="btn btn-glass btn-sm" id="gd-mute">${g.muted ? 'إلغاء كتم الإشعارات' : 'كتم إشعارات المجموعة'}</button>
+      </div>
+    </div>
+    <div class="section-head"><h3 class="section-title">الأعضاء (<span class="num">${fmtNum(g.members.length)}</span>)</h3></div>
+    <div class="glass-card">
+      ${g.members.map(m => `<div class="switch-row"><div class="flex-row">${renderAvatar(getUser(m.userId), 'sm')}<strong>${esc(getUserName(m.userId))}</strong></div><span class="pill-badge st-open">${ROLE_LABELS[m.role] || m.role}</span></div>`).join('')}
+    </div>
+    <div class="section-head"><h3 class="section-title">المواضيع المرتبطة (<span class="num">${fmtNum(linked.length)}</span>)</h3></div>
+    <div class="cards-grid cols-2" id="gd-topics"></div>
+  `;
+  el.querySelector('#gd-new-topic').onclick = () => startCreateWizard(g.id);
+  el.querySelector('#gd-mute').onclick = async () => { g.muted = !g.muted; await FirebaseEngine.writeGroup(g); showToast(g.muted ? 'تم كتم المجموعة' : 'تم تفعيل الإشعارات', 'info'); };
+  const wrap = el.querySelector('#gd-topics');
+  if (linked.length) linked.forEach(t => wrap.appendChild(buildTopicCard(t)));
+  else wrap.innerHTML = `<div class="glass-card muted">لا توجد مواضيع مرتبطة بهذه المجموعة بعد.</div>`;
+}
+
+function openCreateGroupModal() {
+  openModal({
+    title: 'إنشاء مجموعة دائمة جديدة',
+    bodyHtml: `
+      <div class="field"><label>اسم المجموعة <span class="req">*</span></label><input class="input" id="ng-name" placeholder="مثال: فريق المشروع"></div>
+      <div class="field"><label>الوصف</label><textarea class="textarea" id="ng-desc" placeholder="الغرض من المجموعة..."></textarea></div>
+      <div class="field"><label>الخصوصية</label><select class="select" id="ng-priv"><option value="private">خاصة (بدعوة أو موافقة المشرف)</option><option value="public">مفتوحة للأعضاء</option></select></div>
+    `,
+    footHtml: `<button class="btn btn-glass btn-sm" data-close-modal>إلغاء</button><button class="btn btn-accent btn-sm" id="ng-save">إنشاء المجموعة</button>`,
+    onMount(m, close) {
+      m.querySelector('#ng-save').onclick = async () => {
+        const name = m.querySelector('#ng-name').value.trim();
+        if (!name) return showToast('يرجى كتابة اسم المجموعة', 'warning');
+        const g = {
+          id: uid('grp'), name, desc: m.querySelector('#ng-desc').value.trim(),
+          privacy: m.querySelector('#ng-priv').value, createdAt: new Date().toISOString(), muted: false,
+          members: [{ userId: AppState.currentUserId, role: 'owner' }],
+          activity: [{ id: uid('act'), text: `أنشأ ${getCurrentUser().name} المجموعة`, at: new Date().toISOString() }]
+        };
+        await FirebaseEngine.writeGroup(g);
+        logAudit(`إنشاء مجموعة جديدة: «${name}»`);
+        close(); showToast('تم إنشاء المجموعة على الخادم', 'success');
+      };
+    }
+  });
+}
+
+/* ==========================================================================
+   19. VIEW: DECISION LOG (4.5)
+   ========================================================================== */
+function renderDecisions(el) {
+  const decided = AppState.topics.filter(t => t.status === 'decided' && t.decision);
+  el.innerHTML = `
+    <div class="flex-between">
+      <h2 class="section-title" style="font-size:17px">سجل القرارات المعتمدة (<span class="num">${fmtNum(decided.length)}</span>)</h2>
+      <div class="flex-row">
+        <button class="btn btn-glass btn-xs" id="dec-export-csv">${ICONS.download}<span>تصدير CSV</span></button>
+        <button class="btn btn-glass btn-xs" id="dec-print">${ICONS.print}<span>طباعة</span></button>
+      </div>
+    </div>
+    <div class="cards-grid mt-12" id="dec-list"></div>
+  `;
+  el.querySelector('#dec-print').onclick = () => window.print();
+  el.querySelector('#dec-export-csv').onclick = () => {
+    const rows = [['العنوان', 'القرار المعتمد', 'التصنيف', 'نوع التصويت', 'عدد المصوتين', 'تاريخ الاعتماد']];
+    decided.forEach(t => { const s = computeTopicStats(t); rows.push([t.title, t.decision.winnerText, t.category, VOTE_MODES[t.voteMode]?.label || '', s.votedCount, fmtDate(t.decision.approvedAt)]); });
+    downloadFile('ettafeq-decisions.csv', '\uFEFF' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv;charset=utf-8');
+    showToast('تم تصدير سجل القرارات', 'success');
+  };
+
+  const wrap = el.querySelector('#dec-list');
+  if (!decided.length) { wrap.innerHTML = `<div class="glass-card empty-state"><div class="empty-ico">${ICONS.decisions}</div><div>لا توجد قرارات معتمدة بعد</div></div>`; return; }
+  decided.forEach(t => {
+    const s = computeTopicStats(t), c = document.createElement('div');
+    c.className = 'glass-card clickable';
+    c.innerHTML = `
+      <div class="flex-between"><span class="pill-badge st-decided">${ICONS.decisions}<span>قرار معتمد</span></span><span class="muted num">${fmtDate(t.decision.approvedAt)}</span></div>
+      <h4 style="margin:10px 0 4px;font-size:15.5px;font-weight:800">${esc(t.title)}</h4>
+      <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--success-soft);color:var(--success);font-weight:800;margin:8px 0">النتيجة: ${esc(t.decision.winnerText)}</div>
+      <div class="muted" style="font-size:12px">المشاركون: <strong class="num">${fmtNum(s.votedCount)}/${fmtNum(s.eligibleCount)}</strong> • الطريقة: ${esc(VOTE_MODES[t.voteMode]?.label || '')} • اعتمد بواسطة: ${esc(getUserName(t.decision.approvedBy))}</div>
+    `;
+    c.onclick = () => pushView('topic_detail', { topicId: t.id });
+    wrap.appendChild(c);
+  });
+}
+
+/* ==========================================================================
+   20. VIEW: PROFILE, SETTINGS, CLOUD, AI, TRASH, ADMIN & ABOUT
+   ========================================================================== */
+function renderProfile(el) {
+  const user = getCurrentUser(), s = AppState.settings;
+  el.innerHTML = `
+    <div class="glass-card flex-between">
+      <div class="flex-row">
+        ${renderAvatar(user, 'lg')}
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:900">${esc(user.name)}</h2>
+          <div class="muted">@${esc(user.username)} • ${esc(user.email || '')}</div>
+          <div class="pill-badge st-decided mt-8">حساب Google موثق</div>
+        </div>
+      </div>
+      <button class="btn btn-danger btn-sm" id="prof-logout">${ICONS.logout}<span>تسجيل الخروج</span></button>
+    </div>
+
+    <div class="section-head"><h3 class="section-title">التخصيص والمظهر (MW10)</h3></div>
+    <div class="glass-card">
+      <div class="switch-row"><div><strong>الوضع الداكن</strong></div><div class="toggle ${s.theme === 'dark' ? 'on' : ''}" id="set-dark"></div></div>
+      <div class="switch-row">
+        <div><strong>اللون الرئيسي للتطبيق</strong></div>
+        <div class="flex-row">
+          ${[['ocean', '#0284C7', 'محيطي'], ['emerald', '#059669', 'زمردي'], ['indigo', '#4F46E5', 'نيلي'], ['amber', '#D97706', 'عنبري']].map(([k, hex, lbl]) => `
+            <button class="chip ${s.accent === k ? 'active' : ''}" data-acc="${k}"><span style="width:10px;height:10px;border-radius:50%;background:${hex}"></span><span>${lbl}</span></button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="switch-row"><div><strong>الأصوات التفاعلية</strong></div><div class="toggle ${s.sound ? 'on' : ''}" id="set-sound"></div></div>
+      <div class="switch-row"><div><strong>الاهتزاز اللمسي (Haptics)</strong></div><div class="toggle ${s.haptics ? 'on' : ''}" id="set-hap"></div></div>
+      <div class="switch-row"><div><strong>تقليل الحركة</strong></div><div class="toggle ${s.reducedMotion ? 'on' : ''}" id="set-mot"></div></div>
+    </div>
+
+    <div class="section-head"><h3 class="section-title">الأنظمة المتقدمة والإدارة</h3></div>
+    <div class="glass-card">
+      <div class="switch-row clickable" id="go-cloud"><div class="flex-row">${ICONS.cloud}<div><strong>الربط السحابي (Firebase) والذكاء الاصطناعي</strong><div class="muted" style="font-size:11.5px">إعدادات مشروع Firebase ومفتاح Gemini v5.0 Auto-Heal</div></div></div>${ICONS.back}</div>
+      <div class="switch-row clickable" id="go-decisions"><div class="flex-row">${ICONS.decisions}<div><strong>سجل القرارات المعتمدة</strong></div></div>${ICONS.back}</div>
+      <div class="switch-row clickable" id="go-admin"><div class="flex-row">${ICONS.shield}<div><strong>لوحة الإدارة المركزية</strong><div class="muted" style="font-size:11.5px">الإحصائيات والبلاغات ومراقبة المنصة</div></div></div>${ICONS.back}</div>
+      <div class="switch-row clickable" id="go-trash"><div class="flex-row">${ICONS.trash}<div><strong>سلة المحذوفات</strong><div class="muted" style="font-size:11.5px">الاحتفاظ بالمحذوفات لمدة 90 يوماً (<span class="num">${fmtNum(AppState.trash.length)}</span>)</div></div></div>${ICONS.back}</div>
+      <div class="switch-row clickable" id="go-audit"><div class="flex-row">${ICONS.chart}<div><strong>سجل العمليات والأمان (Audit Log)</strong></div></div>${ICONS.back}</div>
+      <div class="switch-row clickable" id="go-about"><div class="flex-row">${ICONS.spark}<div><strong>حول اتّفق وهوية المطور</strong><div class="muted" style="font-size:11.5px">تطوير | مهند الضحياني — معايير MW10 v1.4</div></div></div>${ICONS.back}</div>
+    </div>
+
+    <div class="section-head"><h3 class="section-title">تصدير نسخة احتياطية</h3></div>
+    <div class="glass-card flex-row">
+      <button class="btn btn-primary btn-sm" id="btn-backup">${ICONS.download}<span>تصدير نسخة احتياطية JSON</span></button>
+    </div>
+  `;
+
+  el.querySelector('#prof-logout').onclick = async () => {
+    if (!(await confirmDialog({ title: 'تسجيل الخروج', message: 'هل تريد تسجيل الخروج من حساب Google الخاص بك؟' }))) return;
+    await FirebaseEngine.signOut();
+    showToast('تم تسجيل الخروج بنجاح', 'info');
+  };
+  el.querySelector('#set-dark').onclick = async () => { s.theme = s.theme === 'dark' ? 'light' : 'dark'; applyTheme(); await saveLocalSettings(); renderCurrentView(); };
+  el.querySelectorAll('[data-acc]').forEach(b => b.onclick = async () => { s.accent = b.dataset.acc; applyTheme(); await saveLocalSettings(); renderCurrentView(); });
+  el.querySelector('#set-sound').onclick = async () => { s.sound = !s.sound; await saveLocalSettings(); renderCurrentView(); };
+  el.querySelector('#set-hap').onclick = async () => { s.haptics = !s.haptics; await saveLocalSettings(); renderCurrentView(); };
+  el.querySelector('#set-mot').onclick = async () => { s.reducedMotion = !s.reducedMotion; applyTheme(); await saveLocalSettings(); renderCurrentView(); };
+
+  el.querySelector('#go-cloud').onclick = () => pushView('settings_cloud');
+  el.querySelector('#go-decisions').onclick = () => navigateTab('decisions');
+  el.querySelector('#go-admin').onclick = () => pushView('admin_panel');
+  el.querySelector('#go-trash').onclick = () => pushView('trash_bin');
+  el.querySelector('#go-audit').onclick = () => pushView('audit_log');
+  el.querySelector('#go-about').onclick = () => pushView('about');
+  el.querySelector('#btn-backup').onclick = () => {
+    downloadFile(`ettafeq-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ users: AppState.users, groups: AppState.groups, topics: AppState.topics, invitations: AppState.invitations }, null, 2));
+    showToast('تم تحميل النسخة الاحتياطية', 'success');
+  };
+}
+
+function renderCloudAndAISettings(el) {
+  const cfg = AppState.settings.firebaseConfig;
+  const ai = AppState.settings.ai;
+  el.innerHTML = `
+    <div class="glass-card">
+      <div class="flex-between">
+        <h3 class="section-title">إعدادات خادم Firebase المتصل</h3>
+        <button class="btn btn-glass btn-xs" id="btn-rules-in">${ICONS.shield}<span>قواعد الأمان</span></button>
+      </div>
+      <div class="field mt-12">
+        <label>كائن firebaseConfig</label>
+        <textarea class="textarea" id="fb-cfg-edit" dir="ltr" style="min-height:115px;font-family:monospace;font-size:12px">${cfg ? esc(JSON.stringify(cfg, null, 2)) : ''}</textarea>
+      </div>
+      <button class="btn btn-accent btn-sm" id="fb-cfg-save">تحديث الاتصال السحابي</button>
+    </div>
+
+    <div class="glass-card mt-12">
+      <h3 class="section-title">المساعد الذكي — Gemini API (معيار v5.0 Auto-Heal)</h3>
+      <div class="field mt-12"><label>مفتاح Gemini API</label><input class="input" type="password" id="ai-key" dir="ltr" placeholder="AIzaSy..." value="${esc(ai.apiKey || '')}"></div>
+      <div class="field"><label>النموذج المفضل</label><input class="input" id="ai-model" dir="ltr" value="${esc(ai.model || 'gemini-2.0-flash')}"></div>
+      <button class="btn btn-primary btn-sm" id="ai-save">حفظ واختبار النماذج</button>
+    </div>
+  `;
+  el.querySelector('#btn-rules-in').onclick = () => openFirebaseRulesModal();
+  el.querySelector('#fb-cfg-save').onclick = async () => {
+    try {
+      const parsed = FirebaseEngine.parseFirebaseConfigInput(el.querySelector('#fb-cfg-edit').value);
+      AppState.settings.firebaseConfig = parsed;
+      await saveLocalSettings();
+      await FirebaseEngine.init(parsed);
+      showToast('تم تحديث إعدادات Firebase بنجاح', 'success');
+    } catch (err) { showToast(err.message, 'error'); }
+  };
+  el.querySelector('#ai-save').onclick = async () => {
+    ai.apiKey = el.querySelector('#ai-key').value.trim();
+    ai.model = el.querySelector('#ai-model').value.trim() || 'gemini-2.0-flash';
+    await saveLocalSettings();
+    if (ai.apiKey) {
+      showToast('جاري فحص نماذج Gemini المتاحة...', 'info');
+      const models = await AIEngine.discoverModels(ai.apiKey);
+      showToast(`تم التحقق — متاح ${fmtNum(models.length)} نموذجاً`, 'success');
+    } else showToast('تم حفظ الإعدادات', 'info');
+  };
+}
+
+function renderAdminPanel(el) {
+  const totalVotes = AppState.topics.reduce((acc, t) => acc + Object.keys(t.votes || {}).length, 0);
+  const decidedRate = AppState.topics.length ? (AppState.topics.filter(t => t.status === 'decided').length / AppState.topics.length) * 100 : 0;
+  el.innerHTML = `
+    <div class="bento-kpi">
+      <div class="glass-card kpi-card"><div class="kpi-lbl">المستخدمون المسجلون</div><div class="kpi-val num">${fmtNum(AppState.users.length)}</div></div>
+      <div class="glass-card kpi-card"><div class="kpi-lbl">المواضيع</div><div class="kpi-val num">${fmtNum(AppState.topics.length)}</div></div>
+      <div class="glass-card kpi-card"><div class="kpi-lbl">إجمالي الأصوات</div><div class="kpi-val num">${fmtNum(totalVotes)}</div></div>
+      <div class="glass-card kpi-card"><div class="kpi-lbl">معدل إنجاز القرارات</div><div class="kpi-val num">${fmtNum(decidedRate, 0)}%</div></div>
+    </div>
+    <div class="section-head"><h3 class="section-title">البلاغات والمراجعة (<span class="num">${fmtNum(AppState.reports.length)}</span>)</h3></div>
+    <div class="glass-card">
+      ${AppState.reports.length ? AppState.reports.map(r => `
+        <div class="switch-row">
+          <div><strong>بلاغ عن ${r.targetType === 'comment' ? 'تعليق' : 'موضوع'}</strong><div class="muted num">${fmtDate(r.at)} • بواسطة ${esc(getUserName(r.by))}</div></div>
+          <button class="btn btn-glass btn-xs" data-res-rep="${r.id}">${r.status === 'open' ? 'إغلاق البلاغ' : 'تمت المراجعة'}</button>
+        </div>
+      `).join('') : '<div class="muted">لا توجد بلاغات مفتوحة حالياً.</div>'}
+    </div>
+  `;
+  el.querySelectorAll('[data-res-rep]').forEach(b => b.onclick = async () => {
+    const r = AppState.reports.find(x => x.id === b.dataset.resRep);
+    if (r) { r.status = 'closed'; await FirebaseEngine.writeReport(r); showToast('تم تحديث حالة البلاغ', 'success'); }
+  });
+}
+
+function renderTrashBin(el) {
+  el.innerHTML = `<div class="glass-card">${AppState.trash.length ? AppState.trash.map((tr, idx) => `
+    <div class="switch-row">
+      <div><strong>${esc(tr.item.title)}</strong><div class="muted num">حُذف في ${fmtDate(tr.deletedAt)}</div></div>
+      <div class="flex-row">
+        <button class="btn btn-success btn-xs" data-res-tr="${idx}">استعادة للخادم</button>
+        <button class="btn btn-danger btn-xs" data-del-tr="${idx}">حذف نهائي</button>
+      </div>
+    </div>
+  `).join('') : '<div class="empty-state">سلة المحذوفات فارغة</div>'}</div>`;
+  el.querySelectorAll('[data-res-tr]').forEach(b => b.onclick = async () => {
+    const tr = AppState.trash.splice(Number(b.dataset.resTr), 1)[0];
+    if (tr && tr.kind === 'topic') await FirebaseEngine.writeTopic(tr.item);
+    await saveLocalSettings(); showToast('تمت استعادة الموضوع إلى الخادم', 'success'); renderCurrentView();
+  });
+  el.querySelectorAll('[data-del-tr]').forEach(b => b.onclick = async () => {
+    if (!(await confirmDialog({ title: 'حذف نهائي', message: 'لا يمكن التراجع عن الحذف النهائي.', danger: true }))) return;
+    AppState.trash.splice(Number(b.dataset.delTr), 1);
+    await saveLocalSettings(); showToast('تم الحذف النهائي', 'info'); renderCurrentView();
+  });
+}
+
+function renderAuditLog(el) {
+  el.innerHTML = `<div class="glass-card">${AppState.auditLog.length ? AppState.auditLog.slice(0, 40).map(a => `
+    <div class="switch-row">
+      <div><div style="font-size:13.5px;font-weight:700">${esc(a.action)}</div><div class="muted">${esc(getUserName(a.actorId))}</div></div>
+      <span class="muted num" style="font-size:11.5px">${fmtDate(a.at)}</span>
+    </div>
+  `).join('') : '<div class="empty-state">لا توجد عمليات مسجلة بعد</div>'}</div>`;
+}
+
+function renderAboutPage(el) {
+  el.innerHTML = `
+    <div class="glass-card" style="text-align:center;padding:28px 18px">
+      <div class="brand-logo" style="width:62px;height:62px;margin:0 auto 12px;border-radius:20px">${ICONS.logo}</div>
+      <h2 style="margin:0;font-size:22px;font-weight:900">اتّفق | ETTAFEQ</h2>
+      <p class="muted mt-8">منصة عربية ذكية للتنسيق والتصويت واتخاذ القرارات الجماعية</p>
+      <div class="divider"></div>
+      <div style="font-weight:800;font-size:15px">تطوير | مهند الضحياني</div>
+      <div class="muted mt-8">مبني وفق منظومة المعايير المهندية <strong>MW10 v1.4</strong></div>
+      <div class="muted mt-8 num">الإصدار الإنتاجي الحقيقي: 2.0.0</div>
+    </div>
+  `;
+}
+
+function openNotificationsModal() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const list = AppState.notifications.filter(n => n.userId === user.id);
+  openModal({
+    title: `الإشعارات (${fmtNum(list.filter(n => !n.read).length)} غير مقروء)`,
+    bodyHtml: list.length ? list.map(n => `
+      <div class="switch-row clickable" data-ntf="${n.id}" style="${n.read ? 'opacity:.72' : ''}">
+        <div><strong style="font-size:13.5px">${esc(n.title)}</strong><div class="muted" style="font-size:12.5px">${esc(n.body)}</div><div class="muted num" style="font-size:11px;margin-top:3px">${fmtDate(n.at)}</div></div>
+        ${!n.read ? `<span class="dot-live"></span>` : ''}
+      </div>
+    `).join('') : `<div class="empty-state">لا توجد إشعارات حالياً</div>`,
+    footHtml: list.length ? `<button class="btn btn-glass btn-sm" id="ntf-read-all">تحديد الكل كمقروء</button>` : '',
+    onMount(m, close) {
+      const ra = m.querySelector('#ntf-read-all');
+      if (ra) ra.onclick = async () => {
+        for (const n of list) { if (!n.read) { n.read = true; await FirebaseEngine.writeNotification(n); } }
+        close();
+      };
+      m.querySelectorAll('[data-ntf]').forEach(row => row.onclick = async () => {
+        const n = list.find(x => x.id === row.dataset.ntf);
+        if (n) {
+          n.read = true; await FirebaseEngine.writeNotification(n); close();
+          if (n.targetTopicId) pushView('topic_detail', { topicId: n.targetTopicId });
+        }
+      });
+    }
+  });
+}
+
+/* ==========================================================================
+   21. BOOTSTRAP & LIFECYCLE
+   ========================================================================== */
+async function initApp() {
+  document.getElementById('splash-logo').innerHTML = ICONS.logo.replace('width="26"', 'width="44"').replace('height="26"', 'height="44"');
+  document.getElementById('header-logo').innerHTML = ICONS.logo;
+
+  const saved = await StorageEngine.load();
+  if (saved) {
+    if (saved.settings) {
+      const bakedCfg = AppState.settings.firebaseConfig;
+      AppState.settings = { ...AppState.settings, ...saved.settings };
+      if (!AppState.settings.firebaseConfig) AppState.settings.firebaseConfig = bakedCfg;
+    }
+    if (Array.isArray(saved.trash)) {
+      const cutoff = Date.now() - 90 * 86400000;
+      AppState.trash = saved.trash.filter(tr => new Date(tr.deletedAt).getTime() > cutoff);
+    }
+    if (Array.isArray(saved.auditLog)) AppState.auditLog = saved.auditLog;
+  }
+
+  applyTheme();
+
+  document.getElementById('btn-back').onclick = () => popView();
+  document.getElementById('btn-notif').onclick = () => openNotificationsModal();
+  document.getElementById('btn-theme').onclick = async () => {
+    AppState.settings.theme = AppState.settings.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); await saveLocalSettings();
+  };
+
+  renderAll();
+
+  if (AppState.settings.firebaseConfig) {
+    FirebaseEngine.init(AppState.settings.firebaseConfig);
+  }
+
+  setTimeout(() => {
+    const sp = document.getElementById('splash');
+    if (sp) sp.classList.add('hide');
+  }, 1500);
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
